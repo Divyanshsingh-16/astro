@@ -212,6 +212,21 @@ const translations = {
   "today": "आज",
   "location": "स्थान",
   "cityBhubaneswar": "भुवनेश्वर",
+  "photoCredits": "फोटोग्राफी: Pexels फोटोग्राफर; Wikimedia Commons — Jorge Royan (CC BY-SA 3.0), Jakub Michankow (CC BY 2.0), Scott Dexter (CC BY-SA 2.0)",
+  "altVedicPuja": "पवित्र अग्नि और सामग्री के साथ हवन करते पुजारी",
+  "panchangPhotoCaption": "सुबह की पूजा सूर्योदय मुहूर्त के बाद शुरू होती है",
+  "altPanchangPuja": "घंटा और पूजा सामग्री के साथ पूजा करते पुजारी",
+  "matchPhotoCaption": "कुंडली परामर्श — विवाह मिलान से पहले कुंडली अध्ययन",
+  "altKundliConsultation": "पारंपरिक कुंडली ग्रंथों का अध्ययन करते वैदिक विद्वान",
+  "guideGurujiRole": "आरती, हवन और दैनिक पूजा मार्गदर्शन",
+  "guideGurujiName": "वैदिक गुरुजी",
+  "altGuideAarti": "घंटा और पवित्र दीप से आरती करते वैदिक गुरुजी",
+  "guidePanditRole": "तिलक, पूजा और संस्कार विधियाँ",
+  "guidePanditName": "पंडित जी",
+  "altPanditJi": "तिलक लगाकर आशीर्वाद देते पंडित जी",
+  "heroPhotoSub": "शास्त्रों से मार्गदर्शन, करुणा के साथ",
+  "heroPhotoTitle": "वैदिक गुरुजी",
+  "altHeroGuruji": "मंदिर में आशीर्वाद देते हुए वैदिक गुरुजी",
   "rightsReservedFull": "AstroOdia। सर्वाधिकार सुरक्षित।",
   "d06Dec2026": "06 दिसंबर 2026",
   "d07Dec2026": "07 दिसंबर 2026",
@@ -802,6 +817,21 @@ const translations = {
   "today": "Today",
   "location": "Location",
   "cityBhubaneswar": "Bhubaneswar",
+  "photoCredits": "Photography: Pexels photographers; Wikimedia Commons — Jorge Royan (CC BY-SA 3.0), Jakub Michankow (CC BY 2.0), Scott Dexter (CC BY-SA 2.0)",
+  "altVedicPuja": "Priest performing havan with sacred fire and offerings",
+  "panchangPhotoCaption": "Morning puja begins after the sunrise muhurat",
+  "altPanchangPuja": "Priest performing puja with bell and ritual offerings",
+  "matchPhotoCaption": "Kundli consultation — chart study before marriage matching",
+  "altKundliConsultation": "Vedic scholar priest studying traditional kundli texts",
+  "guideGurujiRole": "Aarti, havan and daily worship guidance",
+  "guideGurujiName": "Vedic Guruji",
+  "altGuideAarti": "Vedic Guruji performing aarti with bell and sacred flame",
+  "guidePanditRole": "Tilak, puja and sanskar rituals",
+  "guidePanditName": "Pandit Ji",
+  "altPanditJi": "Pandit Ji applying tilak and giving blessings",
+  "heroPhotoSub": "Guidance from scriptures, with compassion",
+  "heroPhotoTitle": "Vedic Guruji",
+  "altHeroGuruji": "Vedic Guruji giving blessings in a decorated temple",
   "rightsReservedFull": "AstroOdia. All rights reserved.",
   "d06Dec2026": "06 Dec 2026",
   "d07Dec2026": "07 Dec 2026",
@@ -1212,6 +1242,10 @@ const translations = {
     document.querySelectorAll("[data-i18n-aria-label]").forEach(function (el) {
       var k = el.getAttribute("data-i18n-aria-label");
       if (translations[current] && translations[current][k] != null) el.setAttribute("aria-label", translations[current][k]);
+    });
+    document.querySelectorAll("[data-i18n-alt]").forEach(function (el) {
+      var k = el.getAttribute("data-i18n-alt");
+      if (translations[current] && translations[current][k] != null) el.setAttribute("alt", translations[current][k]);
     });
     document.querySelectorAll("[data-i18n-content]").forEach(function (el) {
       var k = el.getAttribute("data-i18n-content");
