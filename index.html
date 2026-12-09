@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AstroOdia — Kundli, Horoscope &amp; Panchang in Odia and English</title>
+<meta name="description" content="Free Janam Kundli, daily horoscope for all 12 rashi, and today's Panchang — sunrise, tithi, nakshatra, Rahu Kaal and shubh muhurat.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Oriya:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="top-strip"><div class="container">
+  <span id="todayLine">Today's Panchang available · Bhubaneswar</span>
+  <span><a href="panchang.html">Rahu Kaal today</a> &nbsp;·&nbsp; <a href="matching.html">Kundli Matching</a></span>
+</div></div>
+
+<header class="site">
+  <div class="container header-in">
+    <a class="logo" href="index.html" aria-label="AstroOdia home">
+      <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" fill="none" stroke="#651C32" stroke-width="2.4"/><path d="M24 3v42M3 24h42M3 3l42 42M45 3L3 45" stroke="#B18A48" stroke-width="1.3" fill="none"/><circle cx="24" cy="24" r="4.5" fill="#651C32"/></svg>
+      <span><span class="logo-name">AstroOdia</span><span class="logo-sub" style="display:block">Jyotish · ଜ୍ୟୋତିଷ</span></span>
+    </a>
+    <nav class="main" aria-label="Main">
+      <a href="index.html" class="active">Home</a>
+      <span class="nav-item">
+        <button class="nav-btn" aria-expanded="false" aria-haspopup="true">Kundli <svg width="11" height="11"><use href="assets/svg/icons.svg#i-chev"/></svg></button>
+        <span class="nav-menu">
+          <a href="index.html#kundli-form">Free Janam Kundli</a>
+          <a href="kundli-result.html">Sample Kundli Report</a>
+          <a href="matching.html">Kundli Matching</a>
+        </span>
+      </span>
+      <span class="nav-item">
+        <button class="nav-btn" aria-expanded="false" aria-haspopup="true">Horoscope <svg width="11" height="11"><use href="assets/svg/icons.svg#i-chev"/></svg></button>
+        <span class="nav-menu">
+          <a href="horoscope.html">Daily Horoscope</a>
+          <a href="horoscope.html#signs">All 12 Signs</a>
+          <a href="index.html#articles">Astrology Articles</a>
+        </span>
+      </span>
+      <span class="nav-item">
+        <button class="nav-btn" aria-expanded="false" aria-haspopup="true">Panchang <svg width="11" height="11"><use href="assets/svg/icons.svg#i-chev"/></svg></button>
+        <span class="nav-menu">
+          <a href="panchang.html">Today's Panchang</a>
+          <a href="panchang.html#muhurat">Shubh Muhurat</a>
+          <a href="panchang.html#calendar">Festival Calendar</a>
+        </span>
+      </span>
+      <a href="matching.html">Matching</a>
+      <a href="#astrologers">Astrologers</a>
+    </nav>
+    <div class="header-actions">
+      <span class="lang-wrap">
+        <button class="lang-btn" id="langBtn" aria-expanded="false" aria-haspopup="true"><span id="langLabel">EN</span> <svg width="11" height="11"><use href="assets/svg/icons.svg#i-chev"/></svg></button>
+        <span class="lang-menu" role="menu">
+          <button type="button" data-lang="EN">English</button>
+          <button type="button" data-lang="ଓଡ଼ିଆ">ଓଡ଼ିଆ</button>
+          <button type="button" data-lang="हिन्दी">हिन्दी</button>
+        </span>
+      </span>
+      <button class="btn btn-primary btn-sm" data-login-open><span class="lbl">Login&nbsp;</span>ଲଗିନ୍</button>
+      <button class="hamburger" id="hamburger" aria-expanded="false" aria-label="Open menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#39251D" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="index.html">Home</a>
+    <a href="kundli-result.html">Free Kundli</a>
+    <a href="horoscope.html" class="sub">Daily Horoscope</a>
+    <a href="panchang.html" class="sub">Today's Panchang</a>
+    <a href="matching.html">Kundli Matching</a>
+    <a href="#astrologers">Astrologers</a>
+    <a href="#articles">Articles</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container hero-in">
+    <div>
+      <p class="eyebrow">Free Kundli · Daily Rashi Phala · Panchang</p>
+      <h1>Your Janam Kundli, explained in plain language.</h1>
+      <p class="hero-lede">Enter your birth details to prepare a traditional North Indian kundli with planetary positions, dasha periods and dosha analysis — in English and Odia.</p>
+
+      <form class="kundli-form" id="kundliForm" novalidate>
+        <h3>Prepare Free Kundli</h3>
+        <p class="sub">No registration needed. Details stay in your browser.</p>
+        <div class="form-row">
+          <div class="field"><label for="kf-name">Full name</label><input id="kf-name" name="name" type="text" placeholder="e.g. Priyanka Sahoo" autocomplete="name"><span class="error">Please enter your name.</span></div>
+          <div class="field"><label for="kf-place">Birth place</label><input id="kf-place" name="place" type="text" placeholder="e.g. Bhubaneswar"><span class="error">Please enter your birth place.</span></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label for="kf-dob">Date of birth</label><input id="kf-dob" name="dob" type="date"><span class="error">Please choose a valid date.</span></div>
+          <div class="field"><label for="kf-tob">Time of birth</label><input id="kf-tob" name="tob" type="time"><span class="error">Please enter birth time (approx. is fine).</span></div>
+        </div>
+        <div class="field"><label>Gender</label>
+          <div class="radio-row">
+            <label><input type="radio" name="gender" value="Female" checked> Female</label>
+            <label><input type="radio" name="gender" value="Male"> Male</label>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary">Get My Kundli</button>
+        <p class="form-fineprint">Chart is cast for the Lahiri ayanamsa · Sample report shown with your details</p>
+      </form>
+
+      <div class="hero-trust">
+        <div><strong>12</strong>Rashi predictions daily</div>
+        <div><strong>36</strong>Guna matching details</div>
+        <div><strong>5</strong>Panchang elements, every morning</div>
+      </div>
+    </div>
+
+    <figure class="chart-panel" style="margin:0">
+      <!-- North Indian Janam Kundli (hand-drawn SVG) -->
+      <svg viewBox="0 0 400 400" width="100%" role="img" aria-label="Sample North Indian Janam Kundli chart" style="display:block">
+        <rect x="14" y="14" width="372" height="372" fill="#FAF7F0" stroke="#651C32" stroke-width="2.5"/>
+        <rect x="22" y="22" width="356" height="356" fill="none" stroke="#B18A48" stroke-width="1"/>
+        <!-- diamond through midpoints -->
+        <path d="M200 22 L378 200 L200 378 L22 200 Z" fill="none" stroke="#651C32" stroke-width="1.4"/>
+        <!-- diagonals -->
+        <path d="M22 22 L378 378 M378 22 L22 378" stroke="#651C32" stroke-width="1.1"/>
+        <!-- corner splits -->
+        <path d="M22 22 L111 111 M378 22 L289 111 M378 378 L289 289 M22 378 L111 289" stroke="#651C32" stroke-width="1.1"/>
+        <g font-family="Playfair Display, Georgia, serif" fill="#39251D" text-anchor="middle">
+          <text x="200" y="98" font-size="15" font-weight="700" fill="#651C32">As · Me</text>
+          <text x="200" y="78" font-size="10" fill="#B18A48">LAGNA</text>
+          <text x="312" y="95" font-size="13">Su · Mo · Ra</text>
+          <text x="332" y="168" font-size="13">Ma</text>
+          <text x="292" y="258" font-size="13">Ju</text>
+          <text x="318" y="356" font-size="13">Ve</text>
+          <text x="200" y="312" font-size="15" font-weight="700" fill="#651C32">Sa</text>
+          <text x="200" y="332" font-size="10" fill="#B18A48">7TH</text>
+          <text x="82" y="356" font-size="13">Ke</text>
+          <text x="70" y="163" font-size="10" fill="#B18A48">11</text>
+          <text x="92" y="58" font-size="10" fill="#B18A48">2</text>
+        </g>
+        <g font-family="Inter, sans-serif" font-size="9.5" fill="#77716B" text-anchor="middle">
+          <text x="200" y="368">Vrishabha · Taurus</text>
+        </g>
+      </svg>
+      <figcaption><strong>Janam Kundli — North Indian style</strong><span>Sample chart · Mesha lagna, Saturn in 7th</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- SERVICES STRIP -->
+<div class="services"><div class="container"><nav class="services-in" aria-label="Services">
+  <a class="service" href="#kundli-form"><svg width="20" height="20"><use href="assets/svg/icons.svg#i-chart"/></svg><span>Janam Kundli<small>Free chart + report</small></span></a>
+  <a class="service" href="matching.html"><svg width="20" height="20"><use href="assets/svg/icons.svg#i-match"/></svg><span>Kundli Matching<small>Ashtakoota · 36 gunas</small></span></a>
+  <a class="service" href="horoscope.html"><svg width="20" height="20"><use href="assets/svg/icons.svg#i-sun"/></svg><span>Daily Horoscope<small>All 12 rashi</small></span></a>
+  <a class="service" href="panchang.html"><svg width="20" height="20"><use href="assets/svg/icons.svg#i-cal"/></svg><span>Panchang<small>Tithi · Rahu Kaal</small></span></a>
+  <a class="service" href="#astrologers"><svg width="20" height="20"><use href="assets/svg/icons.svg#i-chat"/></svg><span>Talk to Astrologer<small>Phone &amp; chat</small></span></a>
+  <a class="service" href="#articles"><svg width="20" height="20"><use href="assets/svg/icons.svg#i-book"/></svg><span>Articles<small>Learn Jyotish</small></span></a>
+</nav></div></div>
+
+<!-- DAILY HOROSCOPE -->
+<section class="block" id="horoscope-home">
+  <div class="container">
+    <div class="section-head">
+      <div><p class="eyebrow" id="horoDateEyebrow">Today's Rashi Phala</p><h2>Daily Horoscope — All 12 Signs</h2></div>
+      <a class="view-all" href="horoscope.html">Full daily horoscope →</a>
+    </div>
+    <div class="sign-list" id="homeSignList"><!-- filled by main.js --></div>
+    <p class="small muted" style="margin-top:12px">Predictions are updated every morning after sunrise. Select your rashi to read career, finance, love and health in detail.</p>
+  </div>
+</section>
+
+<!-- PANCHANG TODAY -->
+<section class="block alt" id="panchang-home">
+  <div class="container">
+    <div class="section-head">
+      <div><p class="eyebrow">Aaj Ka Panchang · Bhubaneswar</p><h2>Today's Panchang</h2></div>
+      <a class="view-all" href="panchang.html">Full Panchang &amp; calendar →</a>
+    </div>
+    <div class="two-col">
+      <div class="table-wrap"><table class="data" aria-label="Panchang elements today">
+        <tr><th colspan="2">Panchang Elements</th></tr>
+        <tr><td>Sunrise / Sunset</td><td><span data-sunrise>06:12 AM</span> / <span data-sunset>05:41 PM</span></td></tr>
+        <tr><td>Tithi</td><td data-tithi>Shukla Paksha, Shashthi — till 09:47 PM</td></tr>
+        <tr><td>Nakshatra</td><td data-nakshatra>Hasta — till 04:18 PM, then Chitra</td></tr>
+        <tr><td>Yoga / Karana</td><td data-yoga>Siddhi Yoga till 11:02 AM · Taitila Karana</td></tr>
+        <tr class="hl"><td>Rahu Kaal</td><td data-rahu>03:24 PM – 04:48 PM <span style="font-weight:400">(avoid new beginnings)</span></td></tr>
+        <tr><td>Abhijit Muhurat</td><td>11:48 AM – 12:31 PM</td></tr>
+      </table></div>
+      <div>
+        <div class="side-note" style="margin-bottom:22px">
+          <h3>About today's tithi</h3>
+          <p style="margin:0">Shashthi tithi favours vrat and ritual observance. Hasta nakshatra supports learning, craft and beginnings related to skill — but schedule important launches outside Rahu Kaal.</p>
+        </div>
+        <h3 style="font-size:17px">Shubh Muhurat today</h3>
+        <table class="data" aria-label="Shubh muhurat today">
+          <tr><td style="width:44%">Morning muhurat</td><td>08:05 AM – 09:22 AM</td></tr>
+          <tr><td>Abhijit</td><td>11:48 AM – 12:31 PM</td></tr>
+          <tr><td>Evening muhurat</td><td>05:02 PM – 06:14 PM</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MATCHING INTRO -->
+<section class="block" id="matching-home">
+  <div class="container">
+    <div class="section-head">
+      <div><p class="eyebrow">Kundli Milan · Ashtakoota</p><h2>Kundli Matching — 36 Guna Milan</h2></div>
+      <a class="view-all" href="matching.html">Match a kundli →</a>
+    </div>
+    <div class="match-grid">
+      <div>
+        <p style="color:#3B352E;max-width:56ch">Before marriage, two birth charts are compared across eight kootas — varna, vashya, tara, yoni, graha maitri, gana, bhakoot and nadi. A score of 18 or above out of 36 is traditionally considered acceptable; the detailed report also flags Manglik dosha and its cancellation.</p>
+        <form class="mini-form" id="matchMiniForm" novalidate>
+          <div class="half"><h3>Bride / Partner 1</h3>
+            <div class="field"><label for="m1-name">Name</label><input id="m1-name" placeholder="Full name"><span class="error">Please enter a name.</span></div>
+            <div class="field" style="margin:0"><label for="m1-dob">Date of birth</label><input id="m1-dob" type="date"><span class="error">Please choose a date.</span></div>
+          </div>
+          <div class="half"><h3>Groom / Partner 2</h3>
+            <div class="field"><label for="m2-name">Name</label><input id="m2-name" placeholder="Full name"><span class="error">Please enter a name.</span></div>
+            <div class="field" style="margin:0"><label for="m2-dob">Date of birth</label><input id="m2-dob" type="date"><span class="error">Please choose a date.</span></div>
+          </div>
+          <div style="grid-column:1/-1;padding:0 20px 18px;border-top:1px solid var(--border)"><button class="btn btn-primary" type="submit" style="width:100%;margin-top:16px">Check Compatibility</button></div>
+        </form>
+      </div>
+      <div>
+        <div class="table-wrap"><table class="data koota" aria-label="Sample Ashtakoota score">
+          <tr><th>Koota</th><th>Area</th><th style="text-align:right">Score</th></tr>
+          <tr><td>Varna</td><td>Spiritual compatibility</td><td>1 / 1</td></tr>
+          <tr><td>Vashya</td><td>Dominance &amp; attraction</td><td>1.5 / 2</td></tr>
+          <tr><td>Tara</td><td>Star compatibility</td><td>3 / 3</td></tr>
+          <tr><td>Yoni</td><td>Physical &amp; temperamental fit</td><td>3 / 4</td></tr>
+          <tr><td>Graha Maitri</td><td>Mental compatibility</td><td>4.5 / 5</td></tr>
+          <tr><td>Gana</td><td>Behaviour &amp; nature</td><td>5 / 6</td></tr>
+          <tr><td>Bhakoot</td><td>Love &amp; family welfare</td><td>7 / 7</td></tr>
+          <tr><td>Nadi</td><td>Health of progeny</td><td>6 / 8</td></tr>
+          <tr><td colspan="3" style="border-bottom:0"><div class="score-line"><span>Total — sample couple</span><span class="num">31 <span style="font-size:14px;color:var(--muted)">/ 36</span></span></div></td></tr>
+        </table></div>
+        <p class="small muted" style="margin-top:10px">Sample score shown. Your report includes per-koota explanation and dosha remedies.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ASTROLOGERS -->
+<section class="block alt" id="astrologers">
+  <div class="container">
+    <div class="section-head">
+      <div><p class="eyebrow">Consultation · Phone &amp; Chat</p><h2>Talk to an Astrologer</h2></div>
+      <span class="small muted">All astrologers are identity-verified. First 5-minute call is free on signup.</span>
+    </div>
+    <div class="filter-tabs" id="astroFilters" role="tablist" aria-label="Filter astrologers">
+      <button class="active" data-filter="all">All</button>
+      <button data-filter="vedic">Vedic Astrology</button>
+      <button data-filter="career">Career &amp; Finance</button>
+      <button data-filter="love">Love &amp; Marriage</button>
+      <button data-filter="numerology">Numerology</button>
+    </div>
+    <div id="astroList">
+      <div class="astro-row" data-cat="vedic love">
+        <div class="astro-avatar">PS</div>
+        <div class="astro-id"><div class="astro-name">Pt. Ramesh Chandra Shastri</div><div class="astro-sub">Bhubaneswar · ଓଡ଼ିଆ, English, Hindi</div><span class="avail">Available now</span></div>
+        <div class="astro-cell"><b>Speciality</b>Vedic astrology, marriage matching</div>
+        <div class="astro-cell"><b>Experience</b>22 years</div>
+        <div class="astro-action" style="text-align:right"><div class="fee">₹11<small>/min</small></div><button class="btn btn-outline btn-sm" data-login-open style="margin-top:7px">Chat Now</button></div>
+      </div>
+      <div class="astro-row" data-cat="career vedic">
+        <div class="astro-avatar">DM</div>
+        <div class="astro-id"><div class="astro-name">Dr. Meera Mishra</div><div class="astro-sub">Cuttack · ଓଡ଼ିଆ, English</div><span class="avail">Available now</span></div>
+        <div class="astro-cell"><b>Speciality</b>Career, business &amp; finance</div>
+        <div class="astro-cell"><b>Experience</b>15 years</div>
+        <div class="astro-action" style="text-align:right"><div class="fee">₹15<small>/min</small></div><button class="btn btn-outline btn-sm" data-login-open style="margin-top:7px">Chat Now</button></div>
+      </div>
+      <div class="astro-row" data-cat="love">
+        <div class="astro-avatar">AS</div>
+        <div class="astro-id"><div class="astro-name">Anita Sahu</div><div class="astro-sub">Puri · ଓଡ଼ିଆ, Hindi</div><div class="astro-sub">Available from 4:00 PM</div></div>
+        <div class="astro-cell"><b>Speciality</b>Love, relationships &amp; compatibility</div>
+        <div class="astro-cell"><b>Experience</b>9 years</div>
+        <div class="astro-action" style="text-align:right"><div class="fee">₹9<small>/min</small></div><button class="btn btn-outline btn-sm" data-login-open style="margin-top:7px">Book Call</button></div>
+      </div>
+      <div class="astro-row" data-cat="numerology career">
+        <div class="astro-avatar">KP</div>
+        <div class="astro-id"><div class="astro-name">Kunal Pradhan</div><div class="astro-sub">Rourkela · English, Hindi, ଓଡ଼ିଆ</div><span class="avail">Available now</span></div>
+        <div class="astro-cell"><b>Speciality</b>Numerology, name correction</div>
+        <div class="astro-cell"><b>Experience</b>11 years</div>
+        <div class="astro-action" style="text-align:right"><div class="fee">₹12<small>/min</small></div><button class="btn btn-outline btn-sm" data-login-open style="margin-top:7px">Chat Now</button></div>
+      </div>
+    </div>
+    <p class="small muted" id="astroEmpty" style="display:none;margin-top:14px">No astrologers in this category right now — please check another filter.</p>
+  </div>
+</section>
+
+<!-- ARTICLES -->
+<section class="block" id="articles">
+  <div class="container">
+    <div class="section-head">
+      <div><p class="eyebrow">From the Editorial Desk</p><h2>Articles on Jyotish</h2></div>
+      <a class="view-all" href="#articles">All articles →</a>
+    </div>
+    <div class="article-grid">
+      <article class="feature-article">
+        <div class="feature-art" aria-hidden="true">
+          <svg viewBox="0 0 240 120" width="240" height="120"><rect x="70" y="10" width="100" height="100" fill="none" stroke="#651C32" stroke-width="2"/><path d="M120 10v100M70 60h100M70 10l100 100M170 10L70 110" stroke="#B18A48" stroke-width="1.2"/><circle cx="120" cy="60" r="6" fill="#651C32"/></svg>
+        </div>
+        <p class="article-meta">Kundli Basics · 8 min read</p>
+        <h3>How to Read a North Indian Janam Kundli: Houses, Grahas and What Actually Matters</h3>
+        <p>Most beginners open a kundli and see twelve boxes of abbreviations. This guide walks through the lagna, the four kendra houses and the role of the dasha lord — with a worked example chart you can follow box by box.</p>
+        <a href="#articles" style="font-weight:600">Continue reading →</a>
+      </article>
+      <div class="article-list">
+        <a href="#articles"><span class="art-date"><span class="d">04</span><span class="m">Dec</span></span><span><span class="art-title">Rahu Kaal Explained: Why Panchangs Warn Against It, and What to Do Instead</span><span class="art-cat" style="display:block">Panchang</span></span></a>
+        <a href="#articles"><span class="art-date"><span class="d">28</span><span class="m">Nov</span></span><span><span class="art-title">Manglik Dosha: When It Forms, When It Cancels, and the Remedies Tradition Actually Recommends</span><span class="art-cat" style="display:block">Dosha · Matching</span></span></a>
+        <a href="#articles"><span class="art-date"><span class="d">19</span><span class="m">Nov</span></span><span><span class="art-title">Shadbala and Ashtakavarga: Two Systems Serious Practitioners Use Before Predicting</span><span class="art-cat" style="display:block">Advanced Jyotish</span></span></a>
+        <a href="#articles"><span class="art-date"><span class="d">07</span><span class="m">Nov</span></span><span><span class="art-title">The Right Time to Start: A Practical Guide to Choosing Shubh Muhurat</span><span class="art-cat" style="display:block">Muhurat</span></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="block alt" style="padding-top:36px">
+  <div class="container" style="max-width:860px">
+    <p class="eyebrow">Common Questions</p>
+    <h2 style="margin-bottom:22px">Before You Ask</h2>
+    <div class="acc-item"><button class="acc-btn" aria-expanded="false">Is the free kundli really complete?<svg class="chev" width="16" height="16"><use href="assets/svg/icons.svg#i-chev"/></svg></button><div class="acc-panel"><p>Yes — the free report includes the North Indian chart, planetary positions table, Vimshottari dasha sequence and dosha summary. A detailed written prediction (career, education, health periods) is available from an astrologer consultation.</p></div></div>
+    <div class="acc-item"><button class="acc-btn" aria-expanded="false">I don't know my exact birth time. Can I still get a kundli?<svg class="chev" width="16" height="16"><use href="assets/svg/icons.svg#i-chev"/></svg></button><div class="acc-panel"><p>You can enter an approximate time — the lagna changes roughly every two hours. If your lagna is close to a border, an astrologer can help with birth-time rectification using past life events.</p></div></div>
+    <div class="acc-item"><button class="acc-btn" aria-expanded="false">Which ayanamsa does AstroOdia use?<svg class="chev" width="16" height="16"><use href="assets/svg/icons.svg#i-chev"/></svg></button><div class="acc-panel"><p>Charts use the Lahiri (Chitrapaksha) ayanamsa, the standard for most Indian panchangs. South Indian style charts can be requested during consultation.</p></div></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="logo" href="index.html" style="margin-bottom:14px"><svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" fill="none" stroke="#E9DFC9" stroke-width="2.4"/><path d="M24 3v42M3 24h42M3 3l42 42M45 3L3 45" stroke="#B18A48" stroke-width="1.3" fill="none"/><circle cx="24" cy="24" r="4.5" fill="#E9DFC9"/></svg><span class="logo-name" style="color:#F1E7CE">AstroOdia</span></a>
+        <p>Traditional Jyotish for Odisha — kundli, panchang and daily rashi phala in Odia and English.</p>
+        <p style="font-size:13px">Bhubaneswar, Odisha<br>support@astroodia.example · +91 98XXX XXXXX</p>
+      </div>
+      <div><h3>Kundli</h3><ul><li><a href="index.html#kundli-form">Free Kundli</a></li><li><a href="matching.html">Kundli Matching</a></li><li><a href="kundli-result.html">Sample Report</a></li><li><a href="#astrologers">Talk to Astrologer</a></li></ul></div>
+      <div><h3>Daily</h3><ul><li><a href="horoscope.html">Daily Horoscope</a></li><li><a href="panchang.html">Today's Panchang</a></li><li><a href="panchang.html#muhurat">Shubh Muhurat</a></li><li><a href="panchang.html#calendar">Festival Calendar</a></li></ul></div>
+      <div><h3>Company</h3><ul><li><a href="#articles">Articles</a></li><li><a href="admin.html">Admin</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Use</a></li></ul></div>
+    </div>
+    <p class="disclaimer">Astrology content on AstroOdia is provided for guidance and traditional reference, based on the Vedic (sidereal, Lahiri ayanamsa) system. It should not replace professional medical, legal or financial advice.</p>
+    <div class="footer-bottom"><span>© <span id="year"></span> AstroOdia. All rights reserved.</span><span>Made in Odisha · ଓଡ଼ିଶାରେ ନିର୍ମିତ</span></div>
+  </div>
+</footer>
+
+<!-- LOGIN MODAL -->
+<div class="modal-backdrop" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+  <div class="modal">
+    <button class="close-x" data-login-close aria-label="Close login">×</button>
+    <h2 id="loginTitle">Login to AstroOdia</h2>
+    <p class="form-note">Save your kundli, book consultations and sync your panchang preferences.</p>
+    <div class="success-msg" id="loginSuccess">Welcome back. You are now signed in (demo).</div>
+    <form id="loginForm" novalidate>
+      <div class="field"><label for="li-email">Email or mobile</label><input id="li-email" type="text" placeholder="you@example.com" autocomplete="username"><span class="error">Enter a valid email or 10-digit mobile number.</span></div>
+      <div class="field"><label for="li-pass">Password</label><input id="li-pass" type="password" placeholder="Minimum 6 characters" autocomplete="current-password"><span class="error">Password must be at least 6 characters.</span></div>
+      <button type="submit" class="btn btn-primary" style="width:100%">Login</button>
+      <p class="small muted" style="text-align:center;margin-top:14px">New here? <a href="#" id="signupLink">Create a free account</a></p>
+    </form>
+  </div>
+</div>
+
+<script src="assets/js/main.js"></script>
+<script src="assets/js/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Horoscope — 12 Rashi | AstroOdia</title>
+<meta name="description" content="Today's horoscope for all 12 signs: Mesha to Meena. Career, finance, love and health predictions in English and Odia.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Oriya:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="top-strip"><div class="container"><span id="todayLine">Today's Panchang available · Bhubaneswar</span><span><a href="panchang.html">Rahu Kaal today</a> · <a href="matching.html">Kundli Matching</a></span></div></div>
+<header class="site"><div class="container header-in">
+  <a class="logo" href="index.html"><svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" fill="none" stroke="#651C32" stroke-width="2.4"/><path d="M24 3v42M3 24h42M3 3l42 42M45 3L3 45" stroke="#B18A48" stroke-width="1.3" fill="none"/><circle cx="24" cy="24" r="4.5" fill="#651C32"/></svg><span><span class="logo-name">AstroOdia</span><span class="logo-sub" style="display:block">Jyotish · ଜ୍ୟୋତିଷ</span></span></a>
+  <nav class="main" aria-label="Main">
+    <a href="index.html">Home</a>
+    <span class="nav-item"><button class="nav-btn" aria-expanded="false" aria-haspopup="true">Kundli <svg width="11" height="11"><use href="assets/svg/icons.svg#i-chev"/></svg></button><span class="nav-menu"><a href="index.html#kundli-form">Free Janam Kundli</a><a href="kundli-result.html">Sample Kundli Report</a><a href="matching.html">Kundli Matching</a></span></span>
+    <span class="nav-item"><button class="nav-btn" aria-expanded="false" aria-haspopup="true">Horoscope <svg width="11" height="11"><use href="assets/svg/icons.svg#i-chev"/></svg></button><span class="nav-menu"><a href="horoscope.html">Daily Horoscope</a><a href="horoscope.html#signs">All 12 Signs</a><a href="index.html#articles">Astrology Articles</a></span></span>
+    <span class="nav-item"><button class="nav-btn" aria-expanded="false" aria-haspopup="true">Panchang <svg width="11" height="11"><use href="assets/svg/icons.svg#i-chev"/></svg></button><span class="nav-menu"><a href="panchang.html">Today's Panchang</a><a href="panchang.html#muhurat">Shubh Muhurat</a><a href="panchang.html#calendar">Festival Calendar</a></span></span>
+    <a href="matching.html">Matching</a><a href="index.html#astrologers">Astrologers</a>
+  </nav>
+  <div class="header-actions">
+    <span class="lang-wrap"><button class="lang-btn" id="langBtn" aria-expanded="false"><span id="langLabel">EN</span> <svg width="11" height="11"><use href="assets/svg/icons.svg#i-chev"/></svg></button><span class="lang-menu"><button type="button" data-lang="EN">English</button><button type="button" data-lang="ଓଡ଼ିଆ">ଓଡ଼ିଆ</button><button type="button" data-lang="हिन्दी">हिन्दी</button></span></span>
+    <button class="btn btn-primary btn-sm" data-login-open><span class="lbl">Login&nbsp;</span>ଲଗିନ୍</button>
+    <button class="hamburger" id="hamburger" aria-expanded="false" aria-label="Open menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#39251D" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</div>
+<nav class="mobile-nav" id="mobileNav"><a href="index.html">Home</a><a href="kundli-result.html">Free Kundli</a><a href="horoscope.html" class="sub">Daily Horoscope</a><a href="panchang.html" class="sub">Today's Panchang</a><a href="matching.html">Kundli Matching</a><a href="index.html#astrologers">Astrologers</a></nav>
+</header>
+
+<div class="page-head"><div class="container">
+  <p class="breadcrumb"><a href="index.html">Home</a> · Daily Horoscope</p>
+  <p class="eyebrow">Daily Rashi Phala · ଦୈନିକ ରାଶିଫଳ</p>
+  <h1 style="font-size:32px;margin-bottom:8px">Daily Horoscope</h1>
+  <p>Choose your rashi to read today's prediction — career, finance, love and health — updated every morning. Based on the Moon's transit sign.</p>
+</div></div>
+
+<main class="container horo-layout" id="signs">
+  <aside class="sign-rail" aria-label="Select zodiac sign">
+    <h3>Your Rashi</h3>
+    <div class="sign-rail-list" id="signRail"></div>
+  </aside>
+
+  <article class="article-body">
+    <div class="date-nav">
+      <button class="arrow" id="prevDay" aria-label="Previous day">‹</button>
+      <input type="date" id="horoDate" aria-label="Select date">
+      <button class="arrow" id="nextDay" aria-label="Next day">›</button>
+      <button class="btn btn-outline btn-sm" id="horoToday">Today</button>
+      <span class="today-lbl" id="horoDateLabel"></span>
+    </div>
+
+    <p class="eyebrow" id="horoEyebrow">Mesha · Aries</p>
+    <h1 id="horoTitle">Mesha (Aries) — Today's Horoscope</h1>
+    <div class="fact-strip" id="horoFacts"></div>
+    <p id="horoOverall"></p>
+    <div id="horoMeters" style="margin:18px 0 6px"></div>
+
+    <h2>Career &amp; Work</h2><p id="horoCareer"></p>
+    <h2>Finance</h2><p id="horoFinance"></p>
+    <h2>Love &amp; Relationships</h2><p id="horoLove"></p>
+    <h2>Health</h2><p id="horoHealth"></p>
+
+    <div class="side-note" style="margin-top:28px">
+      <h3 style="font-size:16px">Remedy for today</h3>
+      <p style="margin:0" id="horoRemedy"></p>
+    </div>
+    <p class="small muted" style="margin-top:22px">This is a general Moon-transit prediction for the sign. For a personalised forecast, <a href="index.html#kundli-form">prepare your kundli</a> or <a href="index.html#astrologers">speak to an astrologer</a>.</p>
+  </article>
+</main>
+
+<footer class="site"><div class="container">
+  <div class="footer-grid">
+    <div class="footer-brand"><a class="logo" href="index.html"><svg class="logo-mark" viewBox="0 0 48 48"><rect x="3" y="3" width="42" height="42" fill="none" stroke="#E9DFC9" stroke-width="2.4"/><path d="M24 3v42M3 24h42M3 3l42 42M45 3L3 45" stroke="#B18A48" stroke-width="1.3" fill="none"/><circle cx="24" cy="24" r="4.5" fill="#E9DFC9"/></svg><span class="logo-name" style="color:#F1E7CE">AstroOdia</span></a><p style="margin-top:12px">Traditional Jyotish for Odisha — kundli, panchang and daily rashi phala.</p></div>
+    <div><h3>Kundli</h3><ul><li><a href="index.html#kundli-form">Free Kundli</a></li><li><a href="matching.html">Kundli Matching</a></li><li><a href="kundli-result.html">Sample Report</a></li></ul></div>
+    <div><h3>Daily</h3><ul><li><a href="horoscope.html">Daily Horoscope</a></li><li><a href="panchang.html">Today's Panchang</a></li><li><a href="panchang.html#muhurat">Shubh Muhurat</a></li></ul></div>
+    <div><h3>Company</h3><ul><li><a href="index.html#articles">Articles</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Use</a></li></ul></div>
+  </div>
+  <p class="disclaimer">Astrology content is provided for guidance and traditional reference, based on the Vedic sidereal system (Lahiri ayanamsa). It should not replace professional medical, legal or financial advice.</p>
+  <div class="footer-bottom"><span>© <span id="year"></span> AstroOdia. All rights reserved.</span><span>Made in Odisha</span></div>
+</div></footer>
+
+<div class="modal-backdrop" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle"><div class="modal">
+  <button class="close-x" data-login-close aria-label="Close login">×</button><h2 id="loginTitle">Login to AstroOdia</h2><p class="form-note">Save your kundli and book consultations.</p>
+  <div class="success-msg" id="loginSuccess">Welcome back. You are now signed in (demo).</div>
+  <form id="loginForm" novalidate>
+    <div class="field"><label for="li-email">Email or mobile</label><input id="li-email" type="text" placeholder="you@example.com"><span class="error">Enter a valid email or 10-digit mobile number.</span></div>
+    <div class="field"><label for="li-pass">Password</label><input id="li-pass" type="password" placeholder="Minimum 6 characters"><span class="error">Password must be at least 6 characters.</span></div>
+    <button type="submit" class="btn btn-primary" style="width:100%">Login</button>
+  </form>
+</div></div>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/horoscope.js"></script>
+</body></html>

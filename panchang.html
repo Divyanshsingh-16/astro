@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Today's Panchang — Tithi, Nakshatra, Rahu Kaal, Muhurat | AstroOdia</title>
+<meta name="description" content="Daily Panchang for Bhubaneswar: sunrise, sunset, tithi, nakshatra, yoga, karana, Rahu Kaal, shubh muhurat and festivals.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Oriya:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head><body>
+<div class="top-strip"><div class="container"><span id="todayLine">Today's Panchang · Bhubaneswar</span><span><a href="horoscope.html">Daily Horoscope</a></span></div></div>
+<header class="site"><div class="container header-in">
+  <a class="logo" href="index.html"><svg class="logo-mark" viewBox="0 0 48 48"><rect x="3" y="3" width="42" height="42" fill="none" stroke="#651C32" stroke-width="2.4"/><path d="M24 3v42M3 24h42M3 3l42 42M45 3L3 45" stroke="#B18A48" stroke-width="1.3" fill="none"/><circle cx="24" cy="24" r="4.5" fill="#651C32"/></svg><span><span class="logo-name">AstroOdia</span><span class="logo-sub" style="display:block">Jyotish · ଜ୍ୟୋତିଷ</span></span></a>
+  <nav class="main"><a href="index.html">Home</a>
+    <span class="nav-item"><button class="nav-btn" aria-expanded="false">Kundli <svg width="11" height="11"><use href="assets/svg/icons.svg#i-chev"/></svg></button><span class="nav-menu"><a href="index.html#kundli-form">Free Janam Kundli</a><a href="kundli-result.html">Sample Kundli Report</a><a href="matching.html">Kundli Matching</a></span></span>
+    <span class="nav-item"><button class="nav-btn" aria-expanded="false">Horoscope <svg width="11" height="11"><use href="assets/svg/icons.svg#i-chev"/></svg></button><span class="nav-menu"><a href="horoscope.html">Daily Horoscope</a><a href="index.html#articles">Astrology Articles</a></span></span>
+    <span class="nav-item"><button class="nav-btn" aria-expanded="false">Panchang <svg width="11" height="11"><use href="assets/svg/icons.svg#i-chev"/></svg></button><span class="nav-menu"><a href="panchang.html">Today's Panchang</a><a href="panchang.html#muhurat">Shubh Muhurat</a><a href="panchang.html#calendar">Festival Calendar</a></span></span>
+    <a href="matching.html">Matching</a><a href="index.html#astrologers">Astrologers</a></nav>
+  <div class="header-actions"><span class="lang-wrap"><button class="lang-btn" id="langBtn" aria-expanded="false"><span id="langLabel">EN</span> <svg width="11" height="11"><use href="assets/svg/icons.svg#i-chev"/></svg></button><span class="lang-menu"><button data-lang="EN">English</button><button data-lang="ଓଡ଼ିଆ">ଓଡ଼ିଆ</button><button data-lang="हिन्दी">हिन्दी</button></span></span>
+  <button class="btn btn-primary btn-sm" data-login-open><span class="lbl">Login&nbsp;</span>ଲଗିନ୍</button>
+  <button class="hamburger" id="hamburger" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#39251D" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+</div><nav class="mobile-nav" id="mobileNav"><a href="index.html">Home</a><a href="horoscope.html">Daily Horoscope</a><a href="panchang.html">Today's Panchang</a><a href="matching.html">Kundli Matching</a><a href="index.html#astrologers">Astrologers</a></nav></header>
+
+<div class="page-head"><div class="container">
+  <p class="breadcrumb"><a href="index.html">Home</a> · Panchang</p>
+  <p class="eyebrow">Daily Panchang · ଦୈନିକ ପଞ୍ଚାଙ୍ଗ</p>
+  <h1 style="font-size:32px;margin-bottom:8px">Today's Panchang</h1>
+  <p id="panchDateLine">—</p>
+</div></div>
+
+<main class="container" style="padding:28px 24px 54px">
+  <div class="panch-toolbar">
+    <button class="arrow btn btn-outline btn-sm" id="pPrev" style="padding:7px 13px">‹ Prev</button>
+    <div class="field"><label for="pDate">Date</label><input type="date" id="pDate" style="width:auto"></div>
+    <button class="btn btn-outline btn-sm" id="pNext">Next ›</button>
+    <button class="btn btn-outline btn-sm" id="pToday">Today</button>
+    <div class="field"><label for="pCity">Location</label><select id="pCity"><option>Bhubaneswar</option><option>Cuttack</option><option>Puri</option><option>Rourkela</option><option>Berhampur</option></select></div>
+  </div>
+
+  <div class="sun-strip" aria-label="Sun and moon timings">
+    <div><b>Sunrise</b><span class="t" data-p="sunrise">06:12 AM</span><span class="s" data-city-note>Bhubaneswar</span></div>
+    <div><b>Sunset</b><span class="t" data-p="sunset">05:41 PM</span><span class="s">Golden hour 05:12 PM</span></div>
+    <div><b>Moonrise</b><span class="t" data-p="moonrise">09:38 PM</span><span class="s" data-p="moonPhase">Shukla Paksha</span></div>
+    <div><b>Moonset</b><span class="t" data-p="moonset">10:14 AM</span><span class="s" data-p="nextTithi">—</span></div>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <div class="table-wrap" style="margin-bottom:26px"><table class="data">
+        <caption>Panchang Elements</caption>
+        <tr><th style="width:38%">Element</th><th>Details</th></tr>
+        <tr><td>Tithi</td><td data-p="tithi">Shukla Paksha Shashthi — till 09:47 PM</td></tr>
+        <tr><td>Nakshatra</td><td data-p="nakshatra">Hasta — till 04:18 PM, then Chitra</td></tr>
+        <tr><td>Yoga</td><td data-p="yoga">Siddhi till 11:02 AM, then Viti</td></tr>
+        <tr><td>Karana</td><td data-p="karana">Taitila till 09:47 AM, then Gara</td></tr>
+        <tr><td>Paksha</td><td data-p="paksha">Shukla Paksha · Margashirsha (sample lunar month)</td></tr>
+        <tr><td>Vaar</td><td data-p="vaar">—</td></tr>
+      </table></div>
+
+      <h3 style="margin-bottom:10px">Chaughadiya — Today's Segments</h3>
+      <div class="chaughadiya" id="chaughadiya" aria-label="Chaughadiya segments"></div>
+      <p class="small muted" style="margin-top:8px">Light segments are generally auspicious for beginnings; dark segments are for routine work only. Timings shift with sunrise.</p>
+    </div>
+
+    <div>
+      <div class="table-wrap" style="margin-bottom:26px" id="muhurat"><table class="data">
+        <caption>Kaal &amp; Shubh Muhurat</caption>
+        <tr><th style="width:38%">Kaal / Muhurat</th><th>Time</th></tr>
+        <tr class="hl"><td>Rahu Kaal</td><td data-p="rahu">03:24 PM – 04:48 PM</td></tr>
+        <tr><td>Yamaganda Kaal</td><td data-p="yama">12:00 PM – 01:24 PM</td></tr>
+        <tr><td>Gulika Kaal</td><td data-p="gulika">01:24 PM – 02:48 PM</td></tr>
+        <tr><td>Abhijit Muhurat</td><td>11:48 AM – 12:31 PM</td></tr>
+        <tr><td>Morning Shubh</td><td>08:05 AM – 09:22 AM</td></tr>
+        <tr><td>Evening Shubh</td><td>05:02 PM – 06:14 PM</td></tr>
+        <tr><td>Brahma Muhurta</td><td>04:48 AM – 05:36 AM</td></tr>
+      </table></div>
+
+      <div class="side-note">
+        <h3>Festivals &amp; observances</h3>
+        <ul style="margin:0;padding-left:18px;color:#4A4239;font-size:14.5px">
+          <li data-p="fest1">Shashthi Tithi vrat — morning ritual recommended</li>
+          <li data-p="fest2">No nakshatra dosha — Hasta supports learning &amp; craft</li>
+          <li><a href="index.html#articles">Read about tithi vrat rules →</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <section id="calendar" style="margin-top:40px">
+    <div class="section-head"><div><p class="eyebrow">This Month</p><h2 style="margin:0">Festival Calendar</h2></div><span class="small muted" id="calMonthLabel"></span></div>
+    <div class="calendar-mini" id="miniCal" aria-label="Monthly calendar"></div>
+    <p class="small muted" style="margin-top:10px">Gold underline = festival / vrat day. Maroon = today. Full Odia festival calendar with tithi-based dates is updated monthly.</p>
+  </section>
+</main>
+
+<footer class="site"><div class="container">
+  <div class="footer-grid">
+    <div class="footer-brand"><a class="logo" href="index.html"><svg class="logo-mark" viewBox="0 0 48 48"><rect x="3" y="3" width="42" height="42" fill="none" stroke="#E9DFC9" stroke-width="2.4"/><path d="M24 3v42M3 24h42M3 3l42 42M45 3L3 45" stroke="#B18A48" stroke-width="1.3" fill="none"/><circle cx="24" cy="24" r="4.5" fill="#E9DFC9"/></svg><span class="logo-name" style="color:#F1E7CE">AstroOdia</span></a><p style="margin-top:12px">Traditional Jyotish for Odisha — kundli, panchang and daily rashi phala.</p></div>
+    <div><h3>Kundli</h3><ul><li><a href="index.html#kundli-form">Free Kundli</a></li><li><a href="matching.html">Kundli Matching</a></li><li><a href="kundli-result.html">Sample Report</a></li></ul></div>
+    <div><h3>Daily</h3><ul><li><a href="horoscope.html">Daily Horoscope</a></li><li><a href="panchang.html">Today's Panchang</a></li><li><a href="panchang.html#muhurat">Shubh Muhurat</a></li></ul></div>
+    <div><h3>Company</h3><ul><li><a href="index.html#articles">Articles</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Use</a></li></ul></div>
+  </div>
+  <p class="disclaimer">Timings computed for the selected location using the Lahiri ayanamsa. Sample values shown in this demo; official panchang may differ by a few minutes.</p>
+  <div class="footer-bottom"><span>© <span id="year"></span> AstroOdia. All rights reserved.</span><span>Made in Odisha</span></div>
+</div></footer>
+
+<div class="modal-backdrop" id="loginModal" role="dialog" aria-modal="true"><div class="modal">
+  <button class="close-x" data-login-close aria-label="Close login">×</button><h2>Login to AstroOdia</h2><p class="form-note">Save your kundli and book consultations.</p>
+  <div class="success-msg" id="loginSuccess">Welcome back. You are now signed in (demo).</div>
+  <form id="loginForm" novalidate>
+    <div class="field"><label for="li-email">Email or mobile</label><input id="li-email" type="text" placeholder="you@example.com"><span class="error">Enter a valid email or 10-digit mobile number.</span></div>
+    <div class="field"><label for="li-pass">Password</label><input id="li-pass" type="password" placeholder="Minimum 6 characters"><span class="error">Password must be at least 6 characters.</span></div>
+    <button type="submit" class="btn btn-primary" style="width:100%">Login</button>
+  </form>
+</div></div>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/panchang.js"></script>
+</body></html>

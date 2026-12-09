@@ -1,0 +1,100 @@
+(function () {
+  "use strict";
+  var TITHIS = ["Pratipada","Dwitiya","Tritiya","Chaturthi","Panchami","Shashthi","Saptami","Ashtami","Navami","Dashami","Ekadashi","Dwadashi","Trayodashi","Chaturdashi","Purnima"];
+  var NAKS = ["Ashwini","Bharani","Krittika","Rohini","Mrigashira","Ardra","Punarvasu","Pushya","Ashlesha","Magha","Purva Phalguni","Uttara Phalguni","Hasta","Chitra","Swati","Vishakha","Anuradha","Jyeshtha","Moola","Purva Ashadha","Uttara Ashadha","Shravana","Dhanishta","Shatabhisha","Purva Bhadrapada","Uttara Bhadrapada","Revati"];
+  var YOGAS = ["Vishkumbha","Preeti","Ayushman","Saubhagya","Shobhana","Atiganda","Sukarma","Dhriti","Shoola","Ganda","Vriddhi","Dhruva","Vyaghata","Harshana","Vajra","Siddhi","Vyatipata","Variyana","Parigha","Shiva","Siddha"];
+  var KARANAS = ["Bava","Balava","Kaulava","Taitila","Gara","Vanija","Vishti"];
+  var WEEK = ["Sunday (Ravivaar)","Monday (Somvaar)","Tuesday (Mangalvaar)","Wednesday (Budhvaar)","Thursday (Guruvaar)","Friday (Shukravaar)","Saturday (Shanivaar)"];
+  var RAHU = {0:"04:30 PM – 06:00 PM",1:"07:30 AM – 09:00 AM",2:"03:00 PM – 04:30 PM",3:"12:00 PM – 01:30 PM",4:"01:30 PM – 03:00 PM",5:"10:30 AM – 12:00 PM",6:"09:00 AM – 10:30 AM"};
+  var CITY_OFF = { "Bhubaneswar":0, "Cuttack":2, "Puri":1, "Rourkela":-4, "Berhampur":-3 };
+
+  var state = { date: startOfDay(new Date()), city: "Bhubaneswar" };
+  function startOfDay(d) { var x = new Date(d); x.setHours(0,0,0,0); return x; }
+  function iso(d) { var p = function(n){ return (n<10?"0":"")+n; }; return d.getFullYear() + "-" + p(d.getMonth()+1) + "-" + p(d.getDate()); }
+  function seed(date) { return date.getFullYear()*372 + (date.getMonth()+1)*31 + date.getDate(); }
+  function pick(arr, n, off) { return arr[Math.abs(n + (off||0)) % arr.length]; }
+  function minsToTime(m) {
+    m = ((m % 1440) + 1440) % 1440;
+    var h = Math.floor(m/60), mm = m%60, ap = h >= 12 ? "PM" : "AM", h12 = h % 12; if (h12 === 0) h12 = 12;
+    return (h12<10?"0":"")+h12+":"+(mm<10?"0":"")+mm+" "+ap;
+  }
+
+  function set(key, val) { var el = document.querySelector('[data-p="'+key+'"]'); if (el) el.textContent = val; }
+
+  function render() {
+    var d = state.date, n = seed(d) + (CITY_OFF[state.city]||0), day = d.getDay();
+    var sunriseM = 372 + (n % 18) - 9, sunsetM = 1061 + (n % 14) - 7;
+    set("sunrise", minsToTime(sunriseM));
+    set("sunset", minsToTime(sunsetM));
+    set("moonrise", minsToTime(sunriseM + 560 + (n%120)));
+    set("moonset", minsToTime(sunriseM + 240 + (n%90)));
+    var pakshaShukla = (n % 2 === 0);
+    set("moonPhase", pakshaShukla ? "Shukla Paksha" : "Krishna Paksha");
+    var tithi = pick(TITHIS, n), tithiEnd = minsToTime(sunriseM + 300 + (n % 600));
+    set("tithi", (pakshaShukla?"Shukla":"Krishna") + " Paksha " + tithi + " — till " + tithiEnd);
+    set("nextTithi", "Next tithi from " + tithiEnd);
+    var nak = pick(NAKS, n), nak2 = pick(NAKS, n, 1);
+    set("nakshatra", nak + " — till " + minsToTime(sunriseM + 420 + (n%420)) + ", then " + nak2);
+    set("yoga", pick(YOGAS, n) + " till " + minsToTime(sunriseM + 200 + (n%360)));
+    set("karana", pick(KARANAS, n) + ", then " + pick(KARANAS, n, 1));
+    set("paksha", (pakshaShukla?"Shukla":"Krishna") + " Paksha · Margashirsha (sample lunar month)");
+    set("vaar", WEEK[day]);
+    set("rahu", RAHU[day]);
+    set("yama", minsToTime(sunsetM - 450) + " – " + minsToTime(sunsetM - 360));
+    set("gulika", minsToTime(sunsetM - 360) + " – " + minsToTime(sunsetM - 270));
+    set("fest1", tithi + " tithi observance — morning ritual recommended");
+    set("fest2", nak + " nakshatra — " + (nak==="Hasta"||nak==="Chitra" ? "supports learning & craft" : "favourable for study and routine beginnings"));
+
+    document.getElementById("panchDateLine").textContent =
+      d.toLocaleDateString("en-IN", {weekday:"long", day:"numeric", month:"long", year:"numeric"}) + " · " + state.city;
+    document.getElementById("pDate").value = iso(d);
+    document.querySelectorAll("[data-city-note]").forEach(function(el){ el.textContent = state.city; });
+
+    renderChaughadiya(sunriseM, sunsetM, day);
+    renderCalendar(d.getFullYear(), d.getMonth());
+  }
+
+  var CHAU = [["Udgam","Good",1],["Char","Good",1],["Laabh","Good",1],["Amrit","Good",1],["Shubh","Good",1],["Rog","Caution",0],["Kaal","Avoid",-1],["Udgam","Good",1]];
+  function renderChaughadiya(sr, ss, day) {
+    var span = Math.floor((ss - sr) / 8);
+    var start = (day + 2) % 8;
+    var html = "";
+    for (var i = 0; i < 8; i++) {
+      var c = CHAU[(start + i) % 8];
+      var cls = c[2] > 0 ? "good" : (c[2] < 0 ? "bad" : "");
+      html += '<div class="' + cls + '"><b>' + c[0] + '</b>' + minsToTime(sr + i*span) + " – " + minsToTime(sr + (i+1)*span) + "</div>";
+    }
+    document.getElementById("chaughadiya").innerHTML = html;
+  }
+
+  function renderCalendar(y, m) {
+    var first = new Date(y, m, 1);
+    document.getElementById("calMonthLabel").textContent = first.toLocaleDateString("en-IN", {month:"long", year:"numeric"});
+    var startDay = (first.getDay() + 6) % 7; // Monday first
+    var daysInMonth = new Date(y, m+1, 0).getDate();
+    var daysPrev = new Date(y, m, 0).getDate();
+    var html = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(function(d){ return '<div class="dow">'+d+"</div>"; }).join("");
+    var today = startOfDay(new Date());
+    for (var i = startDay - 1; i >= 0; i--) html += '<div class="day other">' + (daysPrev - i) + "</div>";
+    for (var dnum = 1; dnum <= daysInMonth; dnum++) {
+      var cur = new Date(y, m, dnum);
+      var cls = "day";
+      if (startOfDay(cur).getTime() === today.getTime()) cls += " today";
+      else if (cur.getDay() === 0 || cur.getDate() === 11 || cur.getDate() === 26) cls += " festival";
+      html += '<div class="' + cls + '">' + dnum + "</div>";
+    }
+    var trail = (7 - ((startDay + daysInMonth) % 7)) % 7;
+    for (var t = 1; t <= trail; t++) html += '<div class="day other">' + t + "</div>";
+    document.getElementById("miniCal").innerHTML = html;
+  }
+
+  document.getElementById("pPrev").addEventListener("click", function(){ state.date.setDate(state.date.getDate()-1); render(); });
+  document.getElementById("pNext").addEventListener("click", function(){ state.date.setDate(state.date.getDate()+1); render(); });
+  document.getElementById("pToday").addEventListener("click", function(){ state.date = startOfDay(new Date()); render(); });
+  document.getElementById("pDate").addEventListener("change", function(){ if (this.value) { state.date = startOfDay(new Date(this.value + "T00:00:00")); render(); } });
+  document.getElementById("pCity").addEventListener("change", function(){ state.city = this.value; render(); });
+
+  var q = new URLSearchParams(window.location.search).get("date");
+  if (q) { var d0 = new Date(q + "T00:00:00"); if (!isNaN(d0)) state.date = startOfDay(d0); }
+  render();
+})();
