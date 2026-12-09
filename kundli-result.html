@@ -1,210 +1,200 @@
 <!DOCTYPE html>
-<html lang="en"><head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Janam Kundli Report | AstroOdia</title>
-<meta name="description" content="Janam Kundli report: North Indian chart, planetary positions, Vimshottari dasha and dosha analysis.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Oriya:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css">
+
+<html lang="hi"><head>
+<meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title data-i18n="pageTitleKundli">जन्म कुंडली रिपोर्ट | AstroOdia</title>
+<meta content="जन्म कुंडली रिपोर्ट | AstroOdia" data-i18n-content="pageTitleKundliMeta" name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;600;700&amp;family=Noto+Serif+Devanagari:wght@600;700&amp;family=Noto+Sans+Oriya:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="assets/css/style.css" rel="stylesheet"/>
 </head><body>
-<div class="top-strip"><div class="container"><span id="todayLine">Janam Kundli Report</span><span><a href="panchang.html">Today's Panchang</a></span></div></div>
+<div class="top-strip"><div class="container"><span id="todayLine">Janam Kundli Report</span><span><a data-i18n="todaysPanchang" href="panchang.html">आज का पंचांग</a></span></div></div>
 <header class="site"><div class="container header-in">
-  <a class="logo" href="index.html"><svg class="logo-mark" viewBox="0 0 48 48"><rect x="3" y="3" width="42" height="42" fill="none" stroke="#651C32" stroke-width="2.4"/><path d="M24 3v42M3 24h42M3 3l42 42M45 3L3 45" stroke="#B18A48" stroke-width="1.3" fill="none"/><circle cx="24" cy="24" r="4.5" fill="#651C32"/></svg><span><span class="logo-name">AstroOdia</span><span class="logo-sub" style="display:block">Jyotish · ଜ୍ୟୋତିଷ</span></span></a>
-  <nav class="main"><a href="index.html">Home</a>
-    <span class="nav-item"><button class="nav-btn" aria-expanded="false">Kundli <svg width="11" height="11"><use href="assets/svg/icons.svg#i-chev"/></svg></button><span class="nav-menu"><a href="index.html#kundli-form">Free Janam Kundli</a><a href="kundli-result.html">Sample Kundli Report</a><a href="matching.html">Kundli Matching</a></span></span>
-    <span class="nav-item"><button class="nav-btn" aria-expanded="false">Horoscope <svg width="11" height="11"><use href="assets/svg/icons.svg#i-chev"/></svg></button><span class="nav-menu"><a href="horoscope.html">Daily Horoscope</a><a href="index.html#articles">Astrology Articles</a></span></span>
-    <span class="nav-item"><button class="nav-btn" aria-expanded="false">Panchang <svg width="11" height="11"><use href="assets/svg/icons.svg#i-chev"/></svg></button><span class="nav-menu"><a href="panchang.html">Today's Panchang</a><a href="panchang.html#muhurat">Shubh Muhurat</a></span></span>
-    <a href="matching.html">Matching</a><a href="index.html#astrologers">Astrologers</a></nav>
-  <div class="header-actions"><span class="lang-wrap"><button class="lang-btn" id="langBtn" aria-expanded="false"><span id="langLabel">EN</span> <svg width="11" height="11"><use href="assets/svg/icons.svg#i-chev"/></svg></button><span class="lang-menu"><button data-lang="EN">English</button><button data-lang="ଓଡ଼ିଆ">ଓଡ଼ିଆ</button><button data-lang="हिन्दी">हिन्दी</button></span></span>
-  <button class="btn btn-primary btn-sm" data-login-open><span class="lbl">Login&nbsp;</span>ଲଗିନ୍</button>
-  <button class="hamburger" id="hamburger" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#39251D" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
-</div><nav class="mobile-nav" id="mobileNav"><a href="index.html">Home</a><a href="kundli-result.html">Free Kundli</a><a href="horoscope.html">Daily Horoscope</a><a href="panchang.html">Today's Panchang</a><a href="matching.html">Kundli Matching</a></nav></header>
-
+<a class="logo" href="index.html"><svg class="logo-mark" viewbox="0 0 48 48"><rect fill="none" height="42" stroke="#651C32" stroke-width="2.4" width="42" x="3" y="3"></rect><path d="M24 3v42M3 24h42M3 3l42 42M45 3L3 45" fill="none" stroke="#B18A48" stroke-width="1.3"></path><circle cx="24" cy="24" fill="#651C32" r="4.5"></circle></svg><span><span class="logo-name">AstroOdia</span><span class="logo-sub" style="display:block">Jyotish · ଜ୍ୟୋତିଷ</span></span></a>
+<nav class="main"><a data-i18n="home" href="index.html">होम</a>
+<span class="nav-item"><button aria-expanded="false" class="nav-btn"><span data-i18n="kundli">कुंडली</span> <svg height="11" width="11"><use href="assets/svg/icons.svg#i-chev"></use></svg></button><span class="nav-menu"><a data-i18n="freeJanamKundli" href="index.html#kundli-form">मुफ़्त जन्म कुंडली</a><a data-i18n="sampleKundliReport" href="kundli-result.html">नमूना कुंडली रिपोर्ट</a><a data-i18n="kundliMatching" href="matching.html">कुंडली मिलान</a></span></span>
+<span class="nav-item"><button aria-expanded="false" class="nav-btn"><span data-i18n="horoscope">राशिफल</span> <svg height="11" width="11"><use href="assets/svg/icons.svg#i-chev"></use></svg></button><span class="nav-menu"><a data-i18n="dailyHoroscope" href="horoscope.html">दैनिक राशिफल</a><a data-i18n="astrologyArticles" href="index.html#articles">ज्योतिष लेख</a></span></span>
+<span class="nav-item"><button aria-expanded="false" class="nav-btn"><span data-i18n="panchang">पंचांग</span> <svg height="11" width="11"><use href="assets/svg/icons.svg#i-chev"></use></svg></button><span class="nav-menu"><a data-i18n="todaysPanchang" href="panchang.html">आज का पंचांग</a><a data-i18n="shubhMuhurat" href="panchang.html#muhurat">शुभ मुहूर्त</a></span></span>
+<a data-i18n="matching" href="matching.html">मिलान</a><a data-i18n="astrologers" href="index.html#astrologers">ज्योतिषी</a></nav>
+<div class="header-actions"><span class="lang-wrap"><button aria-expanded="false" class="lang-btn" id="langBtn"><span id="langLabel">हिंदी</span> <svg height="11" width="11"><use href="assets/svg/icons.svg#i-chev"></use></svg></button><span class="lang-menu"><button data-lang-value="hi" type="button">हिंदी</button><button data-lang-value="en" type="button">English</button></span></span>
+<button class="btn btn-primary btn-sm" data-login-open=""><span class="lbl" data-i18n="login">लॉगिन </span><span data-i18n="loginOdia">ଲଗିନ୍</span></button>
+<button aria-expanded="false" class="hamburger" id="hamburger"><svg fill="none" height="20" stroke="#39251D" stroke-width="2" viewbox="0 0 24 24" width="20"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button></div>
+</div><nav class="mobile-nav" id="mobileNav"><a data-i18n="home" href="index.html">होम</a><a data-i18n="freeKundli" href="kundli-result.html">मुफ़्त कुंडली</a><a data-i18n="dailyHoroscope" href="horoscope.html">दैनिक राशिफल</a><a data-i18n="todaysPanchang" href="panchang.html">आज का पंचांग</a><a data-i18n="kundliMatching" href="matching.html">कुंडली मिलान</a></nav></header>
 <main class="container">
-  <article class="report" aria-label="Janam Kundli report">
-    <div class="report-head">
-      <div>
-        <p class="eyebrow">Janam Kundli · North Indian Style · Lahiri Ayanamsa</p>
-        <h1 id="repName">Priyanka Sahoo</h1>
-        <p class="muted" style="margin:0" id="repSub">Sample report — enter your details on the <a href="index.html#kundli-form">homepage</a> to generate yours.</p>
-      </div>
-      <div class="report-meta">
-        Report No. <b id="repNo">AO-2026-08417</b><br>
-        Generated <b id="repDate">—</b><br>
-        <button class="btn btn-outline btn-sm no-print" onclick="window.print()" style="margin-top:10px">Print Report</button>
-      </div>
-    </div>
-
-    <div class="report-grid">
-      <div>
-        <div class="tabs no-print" style="margin-top:0" role="tablist" aria-label="Chart type">
-          <button class="active" data-charttab="d1" role="tab" aria-selected="true">D1 · Janam Kundli</button>
-          <button data-charttab="d9" role="tab" aria-selected="false">D9 · Navamsa</button>
-        </div>
-        <div id="chartD1">
-          <svg viewBox="0 0 400 400" width="100%" role="img" aria-label="Rashi chart D1" style="display:block">
-            <rect x="14" y="14" width="372" height="372" fill="#FFFFFF" stroke="#651C32" stroke-width="2.5"/>
-            <rect x="22" y="22" width="356" height="356" fill="none" stroke="#B18A48" stroke-width="1"/>
-            <path d="M200 22 L378 200 L200 378 L22 200 Z" fill="none" stroke="#651C32" stroke-width="1.4"/>
-            <path d="M22 22 L378 378 M378 22 L22 378" stroke="#651C32" stroke-width="1.1"/>
-            <path d="M22 22 L111 111 M378 22 L289 111 M378 378 L289 289 M22 378 L111 289" stroke="#651C32" stroke-width="1.1"/>
-            <g font-family="Playfair Display, Georgia, serif" fill="#39251D" text-anchor="middle">
-              <text x="200" y="96" font-size="15" font-weight="700" fill="#651C32">As · Me</text>
-              <text x="200" y="76" font-size="10" fill="#B18A48">1 · LAGNA</text>
-              <text x="312" y="95" font-size="13">Su · Mo · Ra</text>
-              <text x="332" y="168" font-size="13">Ma</text>
-              <text x="292" y="258" font-size="13">Ju</text>
-              <text x="318" y="356" font-size="13">Ve</text>
-              <text x="200" y="310" font-size="15" font-weight="700" fill="#651C32">Sa</text>
-              <text x="200" y="330" font-size="10" fill="#B18A48">7TH</text>
-              <text x="82" y="356" font-size="13">Ke</text>
-            </g>
-            <g font-family="Inter, sans-serif" font-size="9.5" fill="#77716B" text-anchor="middle">
-              <text x="92" y="58">2</text><text x="308" y="58">12</text><text x="340" y="314">4</text><text x="60" y="314">10</text>
-              <text x="200" y="368">Signs move anti-clockwise from Lagna</text>
-            </g>
-          </svg>
-          <p class="small muted" style="margin-top:8px">As = Ascendant (Lagna) · Su Sun · Mo Moon · Ma Mars · Me Mercury · Ju Jupiter · Ve Venus · Sa Saturn · Ra Rahu · Ke Ketu</p>
-        </div>
-        <div id="chartD9" style="display:none">
-          <svg viewBox="0 0 400 400" width="100%" role="img" aria-label="Navamsa chart D9" style="display:block">
-            <rect x="14" y="14" width="372" height="372" fill="#FFFFFF" stroke="#651C32" stroke-width="2.5"/>
-            <rect x="22" y="22" width="356" height="356" fill="none" stroke="#B18A48" stroke-width="1"/>
-            <path d="M200 22 L378 200 L200 378 L22 200 Z" fill="none" stroke="#651C32" stroke-width="1.4"/>
-            <path d="M22 22 L378 378 M378 22 L22 378" stroke="#651C32" stroke-width="1.1"/>
-            <path d="M22 22 L111 111 M378 22 L289 111 M378 378 L289 289 M22 378 L111 289" stroke="#651C32" stroke-width="1.1"/>
-            <g font-family="Playfair Display, Georgia, serif" fill="#39251D" text-anchor="middle">
-              <text x="200" y="96" font-size="15" font-weight="700" fill="#651C32">As · Ju</text>
-              <text x="200" y="76" font-size="10" fill="#B18A48">NAVAMSA LAGNA</text>
-              <text x="312" y="95" font-size="13">Su · Ve</text>
-              <text x="332" y="168" font-size="13">Mo</text>
-              <text x="292" y="258" font-size="13">Ma · Sa</text>
-              <text x="312" y="322" font-size="13">Me</text>
-              <text x="200" y="310" font-size="15" font-weight="700" fill="#651C32">Ra · Ke</text>
-              <text x="88" y="322" font-size="13">—</text>
-            </g>
-          </svg>
-          <p class="small muted" style="margin-top:8px">Navamsa (D9) shows the strength and inner nature of each graha — used for marriage, spiritual inclination and the fruit of the D1 chart.</p>
-        </div>
-      </div>
-
-      <div>
-        <h2>Birth Details</h2>
-        <div class="table-wrap"><table class="data">
-          <tr><td>Date of birth</td><td id="bdDob">14 August 1998</td></tr>
-          <tr><td>Time of birth</td><td id="bdTob">07:42 AM (IST)</td></tr>
-          <tr><td>Place of birth</td><td id="bdPlace">Bhubaneswar, Odisha (20.296°N, 85.824°E)</td></tr>
-          <tr><td>Calendar system</td><td>Gregorian · Hindu lunar: Bhadrapada, Krishna Paksha (sample)</td></tr>
-          <tr><td>Ayanamsa</td><td>Lahiri (Chitrapaksha)</td></tr>
-          <tr><td>Ascendant (Lagna)</td><td>Mesha (Aries) — 12° 18′ · Ashwini nakshatra, pada 4</td></tr>
-          <tr><td>Moon sign (Rashi)</td><td>Vrishabha (Taurus) — Rohini nakshatra</td></tr>
-          <tr><td>Birth nakshatra lord</td><td>Ketu mahadasha at birth (sample)</td></tr>
-        </table></div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
-          <span class="tag maroon">Mesha Lagna</span><span class="tag">Moon in Vrishabha</span><span class="tag plain">Jupiter in 5th — favourable for education</span>
-        </div>
-      </div>
-    </div>
-
-    <nav class="tabs no-print" role="tablist" aria-label="Report sections">
-      <button class="active" data-tab="overview" role="tab" aria-selected="true">Overview</button>
-      <button data-tab="planets" role="tab" aria-selected="false">Planetary Positions</button>
-      <button data-tab="dasha" role="tab" aria-selected="false">Dasha Periods</button>
-      <button data-tab="dosha" role="tab" aria-selected="false">Doshas &amp; Remedies</button>
-    </nav>
-
-    <section class="tab-panel active" data-panel="overview">
-      <h2>Overview</h2>
-      <p style="max-width:72ch;color:#3B352E">With Mesha lagna, the chart's tone is direct and initiative-led. Mars as lagna lord sits in the 3rd house, supporting courage, communication skills and short travels. Jupiter in the 5th (Leo) is traditionally strong for education, children and purva-punya — good results come through preparation rather than shortcuts.</p>
-      <p style="max-width:72ch;color:#3B352E">The Moon in Vrishabha lends emotional steadiness and an appreciation for comfort, food and family routine. Saturn in the 7th house asks for patience in partnerships: commitments taken slowly and clearly tend to last.</p>
-      <div class="table-wrap" style="max-width:720px"><table class="data">
-        <tr><th style="width:40%">Area</th><th>Reading (summary)</th></tr>
-        <tr><td>Personality</td><td>Assertive, quick to begin; learns fastest when given a goal.</td></tr>
-        <tr><td>Education &amp; career</td><td>5th-house Jupiter supports study; 10th lord Saturn rewards sustained effort over visibility.</td></tr>
-        <tr><td>Wealth</td><td>2nd lord Venus in 6th — income grows through service and skill; avoid lending without writing.</td></tr>
-        <tr><td>Health focus</td><td>Head/eyes (Mesha) and throat (Vrishabha Moon) — routine check-ups advised.</td></tr>
-      </table></div>
-      <p class="small muted" style="margin-top:12px">This summary is indicative. A full reading considers navamsa, shadbala and divisional charts — available in consultation.</p>
-    </section>
-
-    <section class="tab-panel" data-panel="planets">
-      <h2>Planetary Positions — D1 Rashi</h2>
-      <div class="table-wrap"><table class="data">
-        <tr><th>Graha</th><th>Sign (Rashi)</th><th>House</th><th>Degree</th><th>Nakshatra</th><th>Note</th></tr>
-        <tr><td>Ascendant</td><td>Mesha (Aries)</td><td>1st</td><td>12° 18′</td><td>Ashwini 4</td><td>Lagna lord Mars in 3rd</td></tr>
-        <tr><td>Sun (Surya)</td><td>Karka (Cancer)</td><td>4th</td><td>27° 41′</td><td>Ashlesha 4</td><td>With Moon &amp; Rahu</td></tr>
-        <tr><td>Moon (Chandra)</td><td>Vrishabha (Taurus)</td><td>2nd</td><td>08° 05′</td><td>Rohini 2</td><td>Exalted (sample)</td></tr>
-        <tr><td>Mars (Mangal)</td><td>Mithuna (Gemini)</td><td>3rd</td><td>19° 52′</td><td>Ardra 4</td><td>Lagna lord</td></tr>
-        <tr><td>Mercury (Budh)</td><td>Mesha (Aries)</td><td>1st</td><td>03° 27′</td><td>Ashwini 1</td><td>Close to Lagna — sharp intellect</td></tr>
-        <tr><td>Jupiter (Guru)</td><td>Simha (Leo)</td><td>5th</td><td>22° 14′</td><td>Purva Phalguni 3</td><td>5th lord in 5th</td></tr>
-        <tr><td>Venus (Shukra)</td><td>Kanya (Virgo)</td><td>6th</td><td>11° 39′</td><td>Uttara Phalguni 4</td><td>Debilitated sign — see remedies</td></tr>
-        <tr><td>Saturn (Shani)</td><td>Tula (Libra)</td><td>7th</td><td>16° 03′</td><td>Swati 3</td><td>Exalted — patience in partnership</td></tr>
-        <tr><td>Rahu</td><td>Karka (Cancer)</td><td>4th</td><td>27° 41′*</td><td>Ashlesha 4</td><td>*With Sun — see notes</td></tr>
-        <tr><td>Ketu</td><td>Makara (Capricorn)</td><td>10th</td><td>27° 41′</td><td>Dhanishta 2</td><td>Detachment from routine career</td></tr>
-      </table></div>
-      <p class="small muted" style="margin-top:10px">Sample positions for illustration. Your entered details appear in the Birth Details table; exact planetary degrees are cast by the ephemeris in the full service.</p>
-    </section>
-
-    <section class="tab-panel" data-panel="dasha">
-      <h2>Vimshottari Dasha Sequence</h2>
-      <p style="max-width:72ch;color:#3B352E">The Moon nakshatra at birth sets the starting dasha. Periods below are the standard 120-year cycle (sample dates).</p>
-      <div class="table-wrap"><table class="data">
-        <tr><th>Mahadasha</th><th>From</th><th>To</th><th>Antardasha now / next</th></tr>
-        <tr><td>Ketu (7 yrs)</td><td>Aug 1998</td><td>Aug 2005</td><td>— (birth dasha)</td></tr>
-        <tr><td>Venus (20 yrs)</td><td>Aug 2005</td><td>Aug 2025</td><td>Venus–Saturn passed</td></tr>
-        <tr style="background:var(--tint)"><td><b>Sun (6 yrs) — current</b></td><td>Aug 2025</td><td>Aug 2031</td><td><b>Sun–Mercury</b> running</td></tr>
-        <tr><td>Moon (10 yrs)</td><td>Aug 2031</td><td>Aug 2041</td><td>—</td></tr>
-        <tr><td>Mars (7 yrs)</td><td>Aug 2041</td><td>Aug 2048</td><td>—</td></tr>
-      </table></div>
-      <h3 style="margin-top:22px">Current sub-period</h3>
-      <p style="max-width:72ch;color:#3B352E"><b>Sun–Mercury:</b> a practical period for studies, documentation and skill-building. Mercury near lagna supports learning; avoid signing long commitments in the final weeks of a sub-period without a second reading.</p>
-    </section>
-
-    <section class="tab-panel" data-panel="dosha">
-      <h2>Dosha Analysis</h2>
-      <div class="dosha-box">
-        <h3>Manglik Dosha — <span class="tag maroon">Present (mild, cancelled)</span></h3>
-        <p>Mars occupies the 3rd house from lagna, which is not counted among the strict manglik houses (1, 2, 4, 7, 8, 12) from lagna or Moon in most schools — hence mild/no strict dosha in this sample. Cancellation applies if matched with a partner whose Mars is similarly placed. See <a href="matching.html">Kundli Matching</a> for a couple-level check.</p>
-      </div>
-      <div class="dosha-box clear">
-        <h3>Kaala Sarpa Dosha — <span class="tag">Not present</span></h3>
-        <p>Rahu and Ketu do not have all grahas between them in this sample chart. No Kaala Sarpa remedy is indicated.</p>
-      </div>
-      <div class="dosha-box clear">
-        <h3>Pitru &amp; Guru Chandala — <span class="tag">Not present</span></h3>
-        <p>Jupiter is not conjunct Rahu/Ketu, and the 9th house is unafflicted in this sample.</p>
-      </div>
-      <h3 style="margin-top:24px">Recommended remedies (sample)</h3>
-      <ul style="color:#3B352E;line-height:1.7;max-width:72ch">
-        <li>Chant <i>Om Angarakaya Namah</i> on Tuesdays; donate red lentils.</li>
-        <li>For Venus in Virgo: worship Goddess Lakshmi on Fridays; maintain cleanliness in workspace.</li>
-        <li>Respect elders and teachers — supports 5th/9th-house Jupiter.</li>
-      </ul>
-      <p class="small muted">Remedies are traditional supportive practices, not substitutes for professional advice.</p>
-    </section>
-
-    <div class="no-print" style="margin-top:30px;border-top:1px solid var(--border);padding-top:20px;display:flex;gap:12px;flex-wrap:wrap">
-      <a class="btn btn-primary" href="index.html#astrologers">Discuss with an Astrologer</a>
-      <a class="btn btn-outline" href="matching.html">Match Kundli</a>
-      <a class="btn btn-outline" href="index.html#kundli-form">New Kundli</a>
-    </div>
-  </article>
+<article aria-label="Janam Kundli report" class="report">
+<div class="report-head">
+<div>
+<p class="eyebrow" data-i18n="reportEyebrow">जन्म कुंडली · उत्तर भारतीय शैली · लाहिरी अयनांश</p>
+<h1 id="repName">Priyanka Sahoo</h1>
+<p class="muted" id="repSub" style="margin:0"><span data-i18n="reportSub1">नमूना रिपोर्ट — अपनी जानकारी दर्ज करने के लिए</span> <a data-i18n="homepageWord" href="index.html#kundli-form">मुख्य पृष्ठ</a> <span data-i18n="reportSub2">पर जाएं और अपनी रिपोर्ट बनाएं।</span></p>
+</div>
+<div class="report-meta">
+<span data-i18n="reportNo">रिपोर्ट सं.</span> <b id="repNo">AO-2026-08417</b><br/>
+<span data-i18n="generated">बनाई गई</span> <b id="repDate">—</b><br/>
+<button class="btn btn-outline btn-sm no-print" data-i18n="printReport" onclick="window.print()" style="margin-top:10px">रिपोर्ट प्रिंट करें</button>
+</div>
+</div>
+<div class="report-grid">
+<div>
+<div aria-label="कुंडली प्रकार" class="tabs no-print" data-i18n-aria-label="chartTypeAria" role="tablist" style="margin-top:0">
+<button aria-selected="true" class="active" data-charttab="d1" data-i18n="d1Tab" role="tab">D1 · जन्म कुंडली</button>
+<button aria-selected="false" data-charttab="d9" data-i18n="d9Tab" role="tab">D9 · नवमांश</button>
+</div>
+<div id="chartD1">
+<svg aria-label="Rashi chart D1" role="img" style="display:block" viewbox="0 0 400 400" width="100%">
+<rect fill="#FFFFFF" height="372" stroke="#651C32" stroke-width="2.5" width="372" x="14" y="14"></rect>
+<rect fill="none" height="356" stroke="#B18A48" stroke-width="1" width="356" x="22" y="22"></rect>
+<path d="M200 22 L378 200 L200 378 L22 200 Z" fill="none" stroke="#651C32" stroke-width="1.4"></path>
+<path d="M22 22 L378 378 M378 22 L22 378" stroke="#651C32" stroke-width="1.1"></path>
+<path d="M22 22 L111 111 M378 22 L289 111 M378 378 L289 289 M22 378 L111 289" stroke="#651C32" stroke-width="1.1"></path>
+<g fill="#39251D" font-family="Playfair Display, Georgia, serif" text-anchor="middle">
+<text fill="#651C32" font-size="15" font-weight="700" x="200" y="96">As · Me</text>
+<text data-i18n="chartLagna1" fill="#B18A48" font-size="10" x="200" y="76">1 · लग्न</text>
+<text font-size="13" x="312" y="95">Su · Mo · Ra</text>
+<text font-size="13" x="332" y="168">Ma</text>
+<text font-size="13" x="292" y="258">Ju</text>
+<text font-size="13" x="318" y="356">Ve</text>
+<text fill="#651C32" font-size="15" font-weight="700" x="200" y="310">Sa</text>
+<text data-i18n="seventhHouse" fill="#B18A48" font-size="10" x="200" y="330">7वाँ भाव</text>
+<text font-size="13" x="82" y="356">Ke</text>
+</g>
+<g fill="#77716B" font-family="Inter, sans-serif" font-size="9.5" text-anchor="middle">
+<text x="92" y="58">2</text><text x="308" y="58">12</text><text x="340" y="314">4</text><text x="60" y="314">10</text>
+<text data-i18n="chartAntiClockwise" x="200" y="368">राशियाँ लग्न से विपरीत दिशा में घूमती हैं</text>
+</g>
+</svg>
+<p class="small muted" data-i18n="chartLegend" style="margin-top:8px">As = लग्न · Su सूर्य · Mo चंद्रमा · Ma मंगल · Me बुध · Ju गुरु · Ve शुक्र · Sa शनि · Ra राहु · Ke केतु</p>
+</div>
+<div id="chartD9" style="display:none">
+<svg aria-label="Navamsa chart D9" role="img" style="display:block" viewbox="0 0 400 400" width="100%">
+<rect fill="#FFFFFF" height="372" stroke="#651C32" stroke-width="2.5" width="372" x="14" y="14"></rect>
+<rect fill="none" height="356" stroke="#B18A48" stroke-width="1" width="356" x="22" y="22"></rect>
+<path d="M200 22 L378 200 L200 378 L22 200 Z" fill="none" stroke="#651C32" stroke-width="1.4"></path>
+<path d="M22 22 L378 378 M378 22 L22 378" stroke="#651C32" stroke-width="1.1"></path>
+<path d="M22 22 L111 111 M378 22 L289 111 M378 378 L289 289 M22 378 L111 289" stroke="#651C32" stroke-width="1.1"></path>
+<g fill="#39251D" font-family="Playfair Display, Georgia, serif" text-anchor="middle">
+<text fill="#651C32" font-size="15" font-weight="700" x="200" y="96">As · Ju</text>
+<text data-i18n="navamsaLagna" fill="#B18A48" font-size="10" x="200" y="76">नवमांश लग्न</text>
+<text font-size="13" x="312" y="95">Su · Ve</text>
+<text font-size="13" x="332" y="168">Mo</text>
+<text font-size="13" x="292" y="258">Ma · Sa</text>
+<text font-size="13" x="312" y="322">Me</text>
+<text fill="#651C32" font-size="15" font-weight="700" x="200" y="310">Ra · Ke</text>
+<text font-size="13" x="88" y="322">—</text>
+</g>
+</svg>
+<p class="small muted" data-i18n="d9Note" style="margin-top:8px">नवमांश (D9) हर ग्रह की शक्ति और आंतरिक प्रकृति दिखाता है — विवाह, आध्यात्मिक झुकाव और D1 कुंडली के फलों के लिए इसका उपयोग होता है।</p>
+</div>
+</div>
+<div>
+<h2 data-i18n="birthDetails">जन्म विवरण</h2>
+<div class="table-wrap"><table class="data">
+<tr><td data-i18n="dateOfBirth">जन्म तिथि</td><td id="bdDob">14 August 1998</td></tr>
+<tr><td data-i18n="timeOfBirth">जन्म का समय</td><td id="bdTob">07:42 AM (IST)</td></tr>
+<tr><td data-i18n="placeOfBirth">जन्म स्थान</td><td id="bdPlace">Bhubaneswar, Odisha (20.296°N, 85.824°E)</td></tr>
+<tr><td data-i18n="calendarSystem">कैलेंडर प्रणाली</td><td data-i18n="calendarSystemVal">ग्रेगोरियन · हिंदू चंद्र: भाद्रपद, कृष्ण पक्ष (नमूना)</td></tr>
+<tr><td data-i18n="ayanamsa">अयनांश</td><td data-i18n="lahiriVal">लाहिरी (चित्रपक्ष)</td></tr>
+<tr><td data-i18n="ascendantLagna">लग्न</td><td data-i18n="lagnaVal">मेष राशि — 12° 18′ · अश्विनी नक्षत्र, चरण 4</td></tr>
+<tr><td data-i18n="moonSignRashi">चंद्र राशि</td><td data-i18n="moonSignVal">वृषभ — रोहिणी नक्षत्र</td></tr>
+<tr><td data-i18n="birthNakLord">जन्म नक्षत्र स्वामी</td><td data-i18n="birthNakLordVal">जन्म के समय केतु महादशा (नमूना)</td></tr>
+</table></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+<span class="tag maroon" data-i18n="tagMeshaLagna">मेष लग्न</span><span class="tag" data-i18n="tagMoonVrishabha">वृषभ में चंद्रमा</span><span class="tag plain" data-i18n="tagJupiter5th">पंचम भाव में गुरु — शिक्षा के लिए शुभ</span>
+</div>
+</div>
+</div>
+<nav aria-label="रिपोर्ट अनुभाग" class="tabs no-print" data-i18n-aria-label="reportSectionsAria" role="tablist">
+<button aria-selected="true" class="active" data-i18n="overview" data-tab="overview" role="tab">सारांश</button>
+<button aria-selected="false" data-i18n="planetaryPositions" data-tab="planets" role="tab">ग्रहों की स्थिति</button>
+<button aria-selected="false" data-i18n="dashaPeriods" data-tab="dasha" role="tab">दशा काल</button>
+<button aria-selected="false" data-i18n="doshasRemedies" data-tab="dosha" role="tab">दोष और उपाय</button>
+</nav>
+<section class="tab-panel active" data-panel="overview">
+<h2 data-i18n="overview">सारांश</h2>
+<p data-i18n="reportOverview1" style="max-width:72ch;color:#3B352E">मेष लग्न के साथ कुंडली का स्वभाव सीधा और पहल-प्रधान है। लग्न स्वामी मंगल तृतीय भाव में स्थित है, जो साहस, संवाद कौशल और छोटी यात्राओं का समर्थन करता है। पंचम भाव (सिंह) में गुरु परंपरागत रूप से शिक्षा, संतान और पूर्व-पुण्य के लिए मज़बूत माना जाता है — अच्छे परिणाम शॉर्टकट से नहीं, तैयारी से मिलते हैं।</p>
+<p data-i18n="reportOverview2" style="max-width:72ch;color:#3B352E">वृषभ में चंद्रमा भावनात्मक स्थिरता और आराम, भोजन तथा पारिवारिक दिनचर्या का महत्व देता है। सप्तम भाव में शनि साझेदारी में धैर्य मांगता है: धीरे और स्पष्ट रूप से लिए गए वादे टिकाऊ होते हैं।</p>
+<div class="table-wrap" style="max-width:720px"><table class="data">
+<tr><th data-i18n="area" style="width:40%">क्षेत्र</th><th data-i18n="readingSummary">विवरण (सारांश)</th></tr>
+<tr><td data-i18n="personality">व्यक्तित्व</td><td data-i18n="personalityVal">आत्मविश्वासी, शुरुआत में तेज़; लक्ष्य मिलने पर सबसे तेज़ सीखता है।</td></tr>
+<tr><td data-i18n="eduCareer">शिक्षा और करियर</td><td data-i18n="eduCareerVal">पंचम भाव का गुरु अध्ययन का समर्थन करता है; दशम स्वामी शनि दिखावे से अधिक निरंतर प्रयास को पुरस्कृत करता है।</td></tr>
+<tr><td data-i18n="wealth">धन</td><td data-i18n="wealthVal">द्वितीय स्वामी शुक्र छठे भाव में है — आय सेवा और कौशल से बढ़ती है; बिना लिखे उधार देने से बचें।</td></tr>
+<tr><td data-i18n="healthFocus">स्वास्थ्य पर ध्यान</td><td data-i18n="healthFocusVal">सिर/आँखें (मेष) और गला (वृषभ चंद्रमा) — नियमित जांच की सलाह दी जाती है।</td></tr>
+</table></div>
+<p class="small muted" data-i18n="overviewNote" style="margin-top:12px">यह सारांश सांकेतिक है। पूर्ण विश्लेषण में नवमांश, षड्बल और वर्ग कुंडलियों पर विचार होता है — परामर्श में उपलब्ध।</p>
+</section>
+<section class="tab-panel" data-panel="planets">
+<h2 data-i18n="planetaryTitle">ग्रहों की स्थिति — D1 राशि कुंडली</h2>
+<div class="table-wrap"><table class="data">
+<tr><th data-i18n="graha">ग्रह</th><th data-i18n="signRashi">राशि</th><th data-i18n="house">भाव</th><th data-i18n="degree">अंश</th><th data-i18n="nakshatra">नक्षत्र</th><th data-i18n="note">टिप्पणी</th></tr>
+<tr><td data-i18n="ascendant">लग्न</td><td data-i18n="meshaAries">मेष</td><td data-i18n="firstHouse">1</td><td data-i18n="deg1218">12° 18′</td><td data-i18n="ashwini4">अश्विनी 4</td><td data-i18n="noteMars3rd">लग्न स्वामी मंगल तृतीय भाव में</td></tr>
+<tr><td data-i18n="sunSurya">सूर्य</td><td data-i18n="karkaCancer">कर्क</td><td data-i18n="fourthHouse">4</td><td data-i18n="deg2741">27° 41′</td><td data-i18n="ashlesha4">आश्लेषा 4</td><td data-i18n="noteWithMoonRahu">चंद्रमा और राहु के साथ</td></tr>
+<tr><td data-i18n="moonChandra">चंद्रमा</td><td data-i18n="vrishabhaTaurus">वृषभ</td><td data-i18n="secondHouse">2</td><td data-i18n="deg0805">08° 05′</td><td data-i18n="rohini2">रोहिणी 2</td><td data-i18n="noteExalted">उच्च का (नमूना)</td></tr>
+<tr><td data-i18n="marsMangal">मंगल</td><td data-i18n="mithunaGemini">मिथुन</td><td data-i18n="thirdHouse">3</td><td data-i18n="deg1952">19° 52′</td><td data-i18n="ardra4">आर्द्रा 4</td><td data-i18n="noteLagnaLord">लग्न स्वामी</td></tr>
+<tr><td data-i18n="mercuryBudh">बुध</td><td data-i18n="meshaAries">मेष</td><td data-i18n="firstHouse">1</td><td data-i18n="deg0327">03° 27′</td><td data-i18n="ashwini1">अश्विनी 1</td><td data-i18n="noteMercuryClose">लग्न के समीप — तीक्ष्ण बुद्धि</td></tr>
+<tr><td data-i18n="jupiterGuru">गुरु</td><td data-i18n="simhaLeo">सिंह</td><td data-i18n="fifthHouse">5</td><td data-i18n="deg2214">22° 14′</td><td data-i18n="purvaPhalguni3">पूर्वाफाल्गुनी 3</td><td data-i18n="noteJupiter5th">पंचम स्वामी पंचम भाव में</td></tr>
+<tr><td data-i18n="venusShukra">शुक्र</td><td data-i18n="kanyaVirgo">कन्या</td><td data-i18n="sixthHouse">6</td><td data-i18n="deg1139">11° 39′</td><td data-i18n="uttaraPhalguni4">उत्तराफाल्गुनी 4</td><td data-i18n="noteVenusDeb">नीच राशि में — उपाय देखें</td></tr>
+<tr><td data-i18n="saturnShani">शनि</td><td data-i18n="tulaLibra">तुला</td><td data-i18n="seventhHouseNum">7</td><td data-i18n="deg1603">16° 03′</td><td data-i18n="swati3">स्वाति 3</td><td data-i18n="noteSaturnExalted">उच्च का — साझेदारी में धैर्य</td></tr>
+<tr><td data-i18n="rahu">राहु</td><td data-i18n="karkaCancer">कर्क</td><td data-i18n="fourthHouse">4</td><td data-i18n="deg2741Star">27° 41′*</td><td data-i18n="ashlesha4">आश्लेषा 4</td><td data-i18n="noteRahuSun">*सूर्य के साथ — टिप्पणी देखें</td></tr>
+<tr><td data-i18n="ketu">केतु</td><td data-i18n="makaraCapricorn">मकर</td><td data-i18n="tenthHouse">10</td><td data-i18n="deg2741">27° 41′</td><td data-i18n="dhanishta2">धनिष्ठा 2</td><td data-i18n="noteKetu10th">नियमित करियर से विरक्ति</td></tr>
+</table></div>
+<p class="small muted" data-i18n="planetsNote" style="margin-top:10px">यह नमूना स्थितियाँ उदाहरण के लिए हैं। आपकी दर्ज जानकारी जन्म विवरण तालिका में दिखती है; सटीक ग्रह अंश पूर्ण सेवा में पंचांग गणना से निकाले जाते हैं।</p>
+</section>
+<section class="tab-panel" data-panel="dasha">
+<h2 data-i18n="vimshottariTitle">विंशोत्तरी दशा क्रम</h2>
+<p data-i18n="vimshottariIntro" style="max-width:72ch;color:#3B352E">जन्म के समय चंद्र नक्षत्र प्रारंभिक दशा तय करता है। नीचे दिए काल मानक 120 वर्षीय चक्र के हैं (नमूना तिथियाँ)।</p>
+<div class="table-wrap"><table class="data">
+<tr><th data-i18n="mahadasha">महादशा</th><th data-i18n="from">से</th><th data-i18n="to">तक</th><th data-i18n="antardashaNowNext">वर्तमान / अगली अंतर्दशा</th></tr>
+<tr><td data-i18n="ketu7">केतु (7 वर्ष)</td><td data-i18n="aug1998">अगस्त 1998</td><td data-i18n="aug2005">अगस्त 2005</td><td data-i18n="birthDashaNote">— (जन्म दशा)</td></tr>
+<tr><td data-i18n="venus20">शुक्र (20 वर्ष)</td><td data-i18n="aug2005">अगस्त 2005</td><td data-i18n="aug2025">अगस्त 2025</td><td data-i18n="venusSaturnPassed">शुक्र–शनि बीत चुका</td></tr>
+<tr style="background:var(--tint)"><td><b data-i18n="sun6Current">सूर्य (6 वर्ष) — वर्तमान</b></td><td data-i18n="aug2025">अगस्त 2025</td><td data-i18n="aug2031">अगस्त 2031</td><td><b data-i18n="sunMercury">सूर्य–बुध</b> <span data-i18n="runningNow">चल रही है</span></td></tr>
+<tr><td data-i18n="moon10">चंद्रमा (10 वर्ष)</td><td data-i18n="aug2031">अगस्त 2031</td><td data-i18n="aug2041">अगस्त 2041</td><td>—</td></tr>
+<tr><td data-i18n="mars7">मंगल (7 वर्ष)</td><td data-i18n="aug2041">अगस्त 2041</td><td data-i18n="aug2048">अगस्त 2048</td><td>—</td></tr>
+</table></div>
+<h3 data-i18n="currentSubPeriod" style="margin-top:22px">वर्तमान अंतर्दशा</h3>
+<p style="max-width:72ch;color:#3B352E"><b data-i18n="sunMercuryLabel">सूर्य–बुध:</b> <span data-i18n="sunMercuryVal">अध्ययन, दस्तावेज़ीकरण और कौशल विकास के लिए व्यावहारिक काल। लग्न के समीप बुध सीखने का समर्थन करता है; किसी उप-काल के अंतिम सप्ताहों में बिना दोबारा जांच किए लंबी प्रतिबद्धताओं पर हस्ताक्षर करने से बचें।</span></p>
+</section>
+<section class="tab-panel" data-panel="dosha">
+<h2 data-i18n="doshaAnalysis">दोष विश्लेषण</h2>
+<div class="dosha-box">
+<h3><span data-i18n="manglikLabel">मांगलिक दोष —</span> <span class="tag maroon" data-i18n="presentMildCancelled">उपस्थित (हल्का, निरस्त)</span></h3>
+<p><span data-i18n="manglikBody1">मंगल लग्न से तृतीय भाव में है, जिसे अधिकांश पद्धतियों में लग्न या चंद्रमा से कठोर मांगलिक भावों (1, 2, 4, 7, 8, 12) में नहीं गिना जाता — इसलिए इस नमूने में हल्का/कोई कठोर दोष नहीं है। यदि साथी का मंगल भी इसी प्रकार स्थित हो तो निराकरण लागू होता है। देखें:</span> <a data-i18n="kundliMatching" href="matching.html">कुंडली मिलान</a> <span data-i18n="manglikBody2">जोड़े के स्तर की जांच के लिए।</span></p>
+</div>
+<div class="dosha-box clear">
+<h3><span data-i18n="kaalaSarpaLabel">कालसर्प दोष —</span> <span class="tag" data-i18n="notPresent">उपस्थित नहीं</span></h3>
+<p data-i18n="kaalaSarpaVal">इस नमूना कुंडली में राहु और केतु के बीच सभी ग्रह नहीं हैं। कालसर्प उपाय की आवश्यकता नहीं है।</p>
+</div>
+<div class="dosha-box clear">
+<h3><span data-i18n="pitruLabel">पितृ और गुरु चांडाल —</span> <span class="tag" data-i18n="notPresent">उपस्थित नहीं</span></h3>
+<p data-i18n="pitruVal">गुरु राहु/केतु के साथ नहीं है, और इस नमूने में नवम भाव अप्रभावित है।</p>
+</div>
+<h3 data-i18n="recommendedRemedies" style="margin-top:24px">सुझाए गए उपाय (नमूना)</h3>
+<ul style="color:#3B352E;line-height:1.7;max-width:72ch">
+<li><span data-i18n="chantWord">मंगलवार को</span> <i data-i18n="omAngarakaya">ॐ अंगारकाय नमः</i> <span data-i18n="remedyTuesday">का जाप करें; लाल मसूर का दान करें।</span></li>
+<li data-i18n="remedyVenus">कन्या राशि के शुक्र के लिए: शुक्रवार को देवी लक्ष्मी की पूजा करें; कार्यस्थल में सफ़ाई रखें।</li>
+<li data-i18n="remedyElders">बड़ों और शिक्षकों का सम्मान करें — पंचम/नवम भाव के गुरु का समर्थन करता है।</li>
+</ul>
+<p class="small muted" data-i18n="remediesNote">उपाय पारंपरिक सहायक पद्धतियाँ हैं, पेशेवर सलाह का विकल्प नहीं।</p>
+</section>
+<div class="no-print" style="margin-top:30px;border-top:1px solid var(--border);padding-top:20px;display:flex;gap:12px;flex-wrap:wrap">
+<a class="btn btn-primary" data-i18n="discussAstrologer" href="index.html#astrologers">ज्योतिषी से चर्चा करें</a>
+<a class="btn btn-outline" data-i18n="matchKundliBtn" href="matching.html">कुंडली मिलाएं</a>
+<a class="btn btn-outline" data-i18n="newKundli" href="index.html#kundli-form">नई कुंडली</a>
+</div>
+</article>
 </main>
-
 <footer class="site"><div class="container">
-  <p class="disclaimer" style="padding-top:18px">Sample report for demonstration. Traditional chart interpretations are provided for guidance.</p>
-  <div class="footer-bottom"><span>© <span id="year"></span> AstroOdia. All rights reserved.</span><span><a href="index.html">Home</a> · <a href="horoscope.html">Horoscope</a> · <a href="panchang.html">Panchang</a></span></div>
+<p class="disclaimer" data-i18n="reportFooterNote" style="padding-top:18px">यह प्रदर्शन के लिए नमूना रिपोर्ट है। पारंपरिक कुंडली व्याख्याएँ मार्गदर्शन के लिए दी गई हैं।</p>
+<div class="footer-bottom"><span>© <span id="year"></span> <span data-i18n="rightsReservedFull">AstroOdia। सर्वाधिकार सुरक्षित।</span></span><span><a data-i18n="home" href="index.html">होम</a> · <a data-i18n="horoscope" href="horoscope.html">राशिफल</a> · <a data-i18n="panchang" href="panchang.html">पंचांग</a></span></div>
 </div></footer>
-
-<div class="modal-backdrop" id="loginModal" role="dialog" aria-modal="true"><div class="modal">
-  <button class="close-x" data-login-close aria-label="Close login">×</button><h2>Login to AstroOdia</h2><p class="form-note">Save your kundli and book consultations.</p>
-  <div class="success-msg" id="loginSuccess">Welcome back. You are now signed in (demo).</div>
-  <form id="loginForm" novalidate>
-    <div class="field"><label for="li-email">Email or mobile</label><input id="li-email" type="text" placeholder="you@example.com"><span class="error">Enter a valid email or 10-digit mobile number.</span></div>
-    <div class="field"><label for="li-pass">Password</label><input id="li-pass" type="password" placeholder="Minimum 6 characters"><span class="error">Password must be at least 6 characters.</span></div>
-    <button type="submit" class="btn btn-primary" style="width:100%">Login</button>
-  </form>
+<div aria-modal="true" class="modal-backdrop" id="loginModal" role="dialog"><div class="modal">
+<button aria-label="लॉगिन बंद करें" class="close-x" data-i18n-aria-label="closeLogin" data-login-close="">×</button><h2 data-i18n="loginTitle">AstroOdia में लॉगिन करें</h2><p class="form-note" data-i18n="loginNote">अपनी कुंडली सहेजें और परामर्श बुक करें।</p>
+<div class="success-msg" data-i18n="loginSuccess" id="loginSuccess">स्वागत है। आप लॉगिन हो गए हैं (डेमो)।</div>
+<form id="loginForm" novalidate="">
+<div class="field"><label data-i18n="emailOrMobile" for="li-email">ईमेल या मोबाइल नंबर</label><input data-i18n-placeholder="emailPh" id="li-email" placeholder="you@example.com" type="text"/><span class="error" data-i18n="errEmailMobile">कृपया सही ईमेल या 10 अंकों का मोबाइल नंबर दर्ज करें।</span></div>
+<div class="field"><label data-i18n="password" for="li-pass">पासवर्ड</label><input data-i18n-placeholder="passwordPh" id="li-pass" placeholder="कम से कम 6 अक्षर" type="password"/><span class="error" data-i18n="errPassword">पासवर्ड कम से कम 6 अक्षरों का होना चाहिए।</span></div>
+<button class="btn btn-primary" data-i18n="login" style="width:100%" type="submit">लॉगिन</button>
+</form>
 </div></div>
-<script src="assets/js/main.js"></script>
+<script src="assets/js/translations.js"></script><script src="assets/js/main.js"></script>
 <script src="assets/js/kundli.js"></script>
 </body></html>

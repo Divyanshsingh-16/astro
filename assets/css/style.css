@@ -2,7 +2,7 @@
   --maroon:#651C32; --maroon-dark:#4E1526; --brown:#39251D; --gold:#B18A48; --gold-dark:#8F6E34;
   --ivory:#FAF7F0; --surface:#FFFFFF; --text:#292522; --muted:#77716B;
   --border:#DFD6C2; --border-strong:#C9B992; --tint:#F3EDDF; --tint-maroon:#F7EDEC;
-  --serif:"Playfair Display","Georgia",serif; --sans:"Inter","Noto Sans Oriya",-apple-system,"Segoe UI",sans-serif;
+  --serif:"Playfair Display","Noto Serif Devanagari","Georgia",serif; --sans:"Inter","Noto Sans Devanagari","Noto Sans Oriya",-apple-system,"Segoe UI",sans-serif;
   --radius:3px; --container:1200px;
 }
 *{box-sizing:border-box} html{scroll-behavior:smooth}

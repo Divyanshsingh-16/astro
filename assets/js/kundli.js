@@ -1,22 +1,31 @@
 (function () {
   "use strict";
   /* Personalise from query string (homepage form) */
+  var I18N = window.AstroI18n || null;
+  function lang() { return I18N ? I18N.getLang() : "hi"; }
+  function loc() { return lang() === "hi" ? "hi-IN" : "en-IN"; }
+  function tr(k, v) { return I18N ? I18N.t(k, v) : k; }
   var q = new URLSearchParams(window.location.search);
   function niceDate(iso) {
     if (!iso) return null;
     var d = new Date(iso + "T00:00:00");
     if (isNaN(d)) return null;
-    return d.toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
+    return d.toLocaleDateString(loc(), { day: "numeric", month: "long", year: "numeric" });
   }
-  var name = q.get("name"), dob = niceDate(q.get("dob")), tob = q.get("tob"), place = q.get("place");
-  if (name) {
-    document.getElementById("repName").textContent = name;
-    document.getElementById("repSub").innerHTML = "Your kundli details below · Chart style: North Indian · Lahiri ayanamsa";
+  var name = q.get("name"), dobIso = q.get("dob"), dob = niceDate(dobIso), tob = q.get("tob"), place = q.get("place");
+  function renderDates() {
+    document.getElementById("bdDob").textContent = dobIso ? niceDate(dobIso) : new Date(1998, 7, 14).toLocaleDateString(loc(), { day: "numeric", month: "long", year: "numeric" });
+    document.getElementById("repDate").textContent = new Date().toLocaleDateString(loc(), { day: "numeric", month: "long", year: "numeric" });
+    if (name) {
+      var sub = document.getElementById("repSub");
+      sub.textContent = tr("reportSubPersonal");
+    }
   }
-  if (dob) document.getElementById("bdDob").textContent = dob;
+  if (name) document.getElementById("repName").textContent = name;
   if (tob) document.getElementById("bdTob").textContent = tob + " (IST)";
   if (place) document.getElementById("bdPlace").textContent = place;
-  document.getElementById("repDate").textContent = new Date().toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
+  renderDates();
+  window.addEventListener("astro:langchange", renderDates);
 
   /* Report tabs */
   var tabBtns = document.querySelectorAll("[data-tab]");

@@ -8,17 +8,22 @@
   if (p1) document.getElementById("mf-n1").value = p1;
   if (p2) document.getElementById("mf-n2").value = p2;
 
-  function showResult() {
-    var n1 = document.getElementById("mf-n1").value.trim() || "Partner 1";
-    var n2 = document.getElementById("mf-n2").value.trim() || "Partner 2";
-    document.getElementById("matchTitle").textContent = n1 + " & " + n2;
-    document.getElementById("matchVerdict").textContent = "31 / 36 · Very Good Match";
-    document.getElementById("matchReading").textContent =
-      n1 + " and " + n2 + " score 31 of 36 in this sample calculation. Bhakoot at full marks indicates mutual love and family harmony; a small loss in Yoni suggests different temperaments that honest communication balances well.";
+  var I18N = window.AstroI18n || null;
+  function tr(k, v) { return I18N ? I18N.t(k, v) : k; }
+  function showResult(scroll) {
+    var n1 = document.getElementById("mf-n1").value.trim() || tr("partner1Default");
+    var n2 = document.getElementById("mf-n2").value.trim() || tr("partner2Default");
+    document.getElementById("matchTitle").textContent = tr("matchingTitleTpl", { n1: n1, n2: n2 });
+    document.getElementById("matchVerdict").textContent = tr("matchingVerdict");
+    document.getElementById("matchReading").textContent = tr("matchingReadingTpl", { n1: n1, n2: n2 });
     var r = document.getElementById("matchResult");
     r.style.display = "";
-    r.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (scroll !== false) r.scrollIntoView({ behavior: "smooth", block: "start" });
   }
+  window.addEventListener("astro:langchange", function () {
+    var r = document.getElementById("matchResult");
+    if (r && r.style.display !== "none") showResult(false);
+  });
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();

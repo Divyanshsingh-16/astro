@@ -1,7 +1,14 @@
 (function () {
   "use strict";
-  var d = document.getElementById("adminDate");
-  if (d) d.textContent = new Date().toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  var I18N = window.AstroI18n || null;
+  function lang() { return I18N ? I18N.getLang() : "hi"; }
+  function loc() { return lang() === "hi" ? "hi-IN" : "en-IN"; }
+  function tr(k, v) { return I18N ? I18N.t(k, v) : k; }
+  function renderAdminDate() {
+    var d = document.getElementById("adminDate");
+    if (d) d.textContent = new Date().toLocaleDateString(loc(), { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  }
+  renderAdminDate();
 
   var ham = document.getElementById("adminHam");
   var side = document.getElementById("adminSide");
@@ -25,7 +32,7 @@
       if (show) visible++;
     });
     if (empty) empty.style.display = visible ? "none" : "block";
-    if (count) count.textContent = visible + (visible === 1 ? " record" : " records");
+    if (count) count.textContent = tr(visible === 1 ? "recordCount" : "recordsCount", { n: visible });
   }
   if (search) search.addEventListener("input", apply);
   if (filter) filter.addEventListener("change", apply);
@@ -33,7 +40,7 @@
   var exportBtn = document.getElementById("exportBtn");
   if (exportBtn) {
     exportBtn.addEventListener("click", function () {
-      var lines = ["User,Service,Amount,Status,Date"];
+      var lines = [[tr("csvUser"), tr("csvService"), tr("csvAmount"), tr("csvStatus"), tr("csvDate")].join(",")];
       rows.forEach(function (row) {
         if (row.classList.contains("hidden-row")) return;
         var cells = Array.prototype.slice.call(row.querySelectorAll("td")).map(function (td) {
@@ -49,5 +56,6 @@
       setTimeout(function () { URL.revokeObjectURL(a.href); }, 500);
     });
   }
+  window.addEventListener("astro:langchange", function () { renderAdminDate(); apply(); });
   apply();
 })();

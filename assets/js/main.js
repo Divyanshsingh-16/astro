@@ -3,11 +3,20 @@
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
 
-  /* ---------- Year + today's date line ---------- */
+  /* ---------- Year + today's date line (localized) ---------- */
+  var I18N = window.AstroI18n || null;
+  function lang() { return I18N ? I18N.getLang() : "hi"; }
+  function loc() { return lang() === "hi" ? "hi-IN" : "en-IN"; }
+  function tr(key, vars) { return I18N ? I18N.t(key, vars) : key; }
+  var FMT = { weekday: "long", day: "numeric", month: "long", year: "numeric" };
+  function renderTodayLine() {
+    var tl = $("#todayLine");
+    if (tl) tl.textContent = new Date().toLocaleDateString(loc(), FMT) + " · " + tr("cityBhubaneswar");
+    var hd = $("#horoDateEyebrow");
+    if (hd) hd.textContent = tr("todayPrefix") + new Date().toLocaleDateString(loc(), FMT);
+  }
   var yr = $("#year"); if (yr) yr.textContent = new Date().getFullYear();
-  var fmt = { weekday: "long", day: "numeric", month: "long", year: "numeric" };
-  var todayStr = new Date().toLocaleDateString("en-IN", fmt);
-  var tl = $("#todayLine"); if (tl) tl.textContent = todayStr + " · Bhubaneswar";
+  renderTodayLine();
 
   /* ---------- Header dropdowns (click, hover via CSS) ---------- */
   $$(".nav-item").forEach(function (item) {
@@ -31,22 +40,7 @@
     }
   });
 
-  /* ---------- Language selector ---------- */
-  var langBtn = $("#langBtn");
-  if (langBtn) {
-    langBtn.addEventListener("click", function (e) {
-      e.stopPropagation();
-      var wrap = $(".lang-wrap");
-      var open = wrap.classList.toggle("open");
-      langBtn.setAttribute("aria-expanded", open ? "true" : "false");
-    });
-    $$(".lang-menu button").forEach(function (b) {
-      b.addEventListener("click", function () {
-        $("#langLabel").textContent = b.getAttribute("data-lang");
-        $(".lang-wrap").classList.remove("open");
-      });
-    });
-  }
+  /* Language selector is owned by translations.js (AstroI18n) */
 
   /* ---------- Mobile nav ---------- */
   var ham = $("#hamburger"), mob = $("#mobileNav");
@@ -86,8 +80,20 @@
       $("#" + id).addEventListener("input", function () { this.closest(".field").classList.remove("invalid"); });
     });
   }
+  var loginMode = "login";
+  function renderLoginTexts() {
+    var title = $("#loginTitle"), note = $(".form-note");
+    if (!title || !note) return;
+    if (loginMode === "create") {
+      title.textContent = tr("createAccountTitle");
+      note.textContent = tr("signupNote");
+    } else {
+      title.textContent = tr("loginTitle");
+      note.textContent = tr($("#signupLink") ? "loginNoteHome" : "loginNote");
+    }
+  }
   var signup = $("#signupLink");
-  if (signup) signup.addEventListener("click", function (e) { e.preventDefault(); $("#loginTitle").textContent = "Create free account"; $(".form-note").textContent = "One account for kundli, matching and consultations."; });
+  if (signup) signup.addEventListener("click", function (e) { e.preventDefault(); loginMode = "create"; renderLoginTexts(); });
 
   function markField(input, ok) {
     if (!input) return;
@@ -105,33 +111,44 @@
     });
   });
 
-  /* ---------- Homepage: 12-sign ruled list ---------- */
-  var homeList = $("#homeSignList");
-  if (homeList) {
-    var signs = [
-      ["mesha","♈︎","Mesha","ମେଷ","Aries","A steady start favours a conversation you have been postponing. Money matters move slowly but surely.","7","Red"],
-      ["vrishabha","♉︎","Vrishabha","ବୃଷ","Taurus","Home and family decisions take priority. Avoid lending money in haste today.","3","White"],
-      ["mithuna","♊︎","Mithuna","ମିଥୁନ","Gemini","A short trip or message brings useful information. Keep documents ready.","5","Green"],
-      ["karka","♋︎","Karka","କର୍କଟ","Cancer","Emotional clarity improves by afternoon. A senior's advice proves practical.","2","Cream"],
-      ["simha","♌︎","Simha","ସିଂହ","Leo","Recognition at work is likely. Channel extra energy into one clear goal.","1","Gold"],
-      ["kanya","♍︎","Kanya","କନ୍ୟା","Virgo","Details matter today — a small correction prevents a larger rework later.","6","Grey"],
-      ["tula","♎︎","Tula","ତୁଳା","Libra","A partnership decision needs patience. Listen fully before responding.","8","Pastel Blue"],
-      ["vrishchika","♏︎","Vrischika","ବୃଶ୍ଚିକ","Scorpio","Research and quiet work pay off. Keep financial plans private for now.","9","Maroon"],
-      ["dhanu","♐︎","Dhanu","ଧନୁ","Sagittarius","Travel or study plans gain momentum. Confirm bookings before paying.","4","Yellow"],
-      ["makara","♑︎","Makara","ମକର","Capricorn","Discipline shows results. A delayed payment finally moves forward.","10","Brown"],
-      ["kumbha","♒︎","Kumbha","କୁମ୍ଭ","Aquarius","An old contact reappears with a useful lead. Verify before committing.","11","Blue"],
-      ["meena","♓︎","Meena","ମୀନ","Pisces","Creative work flows well. Rest in the evening; avoid over-committing.","12","Sea Green"]
-    ];
+  /* ---------- Homepage: 12-sign ruled list (localized) ---------- */
+  var signs = [
+    ["mesha","♈︎","Mesha","मेष","ମେଷ","Aries","A steady start favours a conversation you have been postponing. Money matters move slowly but surely.","स्थिर शुरुआत से वह बातचीत आसान होगी जिसे आप टाल रहे थे। धन संबंधी मामले धीरे लेकिन निश्चित रूप से आगे बढ़ेंगे।","7","Red","लाल"],
+    ["vrishabha","♉︎","Vrishabha","वृषभ","ବୃଷ","Taurus","Home and family decisions take priority. Avoid lending money in haste today.","घर और परिवार के निर्णय आज प्राथमिकता में हैं। जल्दबाज़ी में पैसे उधार देने से बचें।","3","White","सफ़ेद"],
+    ["mithuna","♊︎","Mithuna","मिथुन","ମିଥୁନ","Gemini","A short trip or message brings useful information. Keep documents ready.","छोटी यात्रा या संदेश उपयोगी जानकारी लाएगा। दस्तावेज़ तैयार रखें।","5","Green","हरा"],
+    ["karka","♋︎","Karka","कर्क","କର୍କଟ","Cancer","Emotional clarity improves by afternoon. A senior's advice proves practical.","दोपहर तक भावनात्मक स्पष्टता बढ़ेगी। किसी बड़े की सलाह व्यावहारिक साबित होगी।","2","Cream","क्रीम"],
+    ["simha","♌︎","Simha","सिंह","ସିଂହ","Leo","Recognition at work is likely. Channel extra energy into one clear goal.","कार्यस्थल पर पहचान मिलने की संभावना है। अतिरिक्त ऊर्जा एक स्पष्ट लक्ष्य पर लगाएं।","1","Gold","सुनहरा"],
+    ["kanya","♍︎","Kanya","कन्या","କନ୍ୟା","Virgo","Details matter today — a small correction prevents a larger rework later.","आज विवरण मायने रखते हैं — छोटा सुधार बाद में बड़े पुनःकार्य से बचाता है।","6","Grey","धूसर"],
+    ["tula","♎︎","Tula","तुला","ତୁଳା","Libra","A partnership decision needs patience. Listen fully before responding.","साझेदारी का निर्णय धैर्य मांगता है। जवाब देने से पहले पूरी बात सुनें।","8","Pastel Blue","हल्का नीला"],
+    ["vrishchika","♏︎","Vrischika","वृश्चिक","ବୃଶ୍ଚିକ","Scorpio","Research and quiet work pay off. Keep financial plans private for now.","शोध और शांत कार्य रंग लाएगा। फिलहाल वित्तीय योजनाएँ निजी रखें।","9","Maroon","गहरा लाल"],
+    ["dhanu","♐︎","Dhanu","धनु","ଧନୁ","Sagittarius","Travel or study plans gain momentum. Confirm bookings before paying.","यात्रा या अध्ययन की योजनाओं को गति मिलेगी। भुगतान से पहले बुकिंग पक्की करें।","4","Yellow","पीला"],
+    ["makara","♑︎","Makara","मकर","ମକର","Capricorn","Discipline shows results. A delayed payment finally moves forward.","अनुशासन परिणाम दिखाएगा। रुका हुआ भुगतान अंततः आगे बढ़ेगा।","10","Brown","भूरा"],
+    ["kumbha","♒︎","Kumbha","कुंभ","କୁମ୍ଭ","Aquarius","An old contact reappears with a useful lead. Verify before committing.","पुराना संपर्क फिर सामने आएगा और उपयोगी सुराग मिलेगा। प्रतिबद्ध होने से पहले जांच करें।","11","Blue","नीला"],
+    ["meena","♓︎","Meena","मीन","ମୀନ","Pisces","Creative work flows well. Rest in the evening; avoid over-committing.","रचनात्मक कार्य अच्छी तरह चलेगा। शाम को आराम करें; अधिक वादे करने से बचें।","12","Sea Green","समुद्री हरा"]
+  ];
+  function renderHomeSigns() {
+    var homeList = $("#homeSignList");
+    if (!homeList) return;
+    var hi = lang() === "hi";
     homeList.innerHTML = signs.map(function (s) {
+      var name = hi ? s[3] : s[2];
+      var snippet = hi ? s[7] : s[6];
+      var colour = hi ? s[10] : s[9];
+      var secondary = hi ? (s[2] + " · " + s[4]) : (s[4] + " · " + s[5]);
       return '<a class="sign-cell" href="horoscope.html?sign=' + s[0] + '">' +
         '<span class="sign-top"><span class="sign-glyph">' + s[1] + '</span>' +
-        '<span class="sign-name">' + s[2] + '</span><span class="sign-odia">' + s[3] + ' · ' + s[4] + '</span></span>' +
-        '<p>' + s[5] + '</p>' +
-        '<span class="sign-meta">Lucky no. <b>' + s[6] + '</b> &nbsp;·&nbsp; Colour <b>' + s[7] + '</b></span></a>';
+        '<span class="sign-name">' + name + '</span><span class="sign-odia">' + secondary + '</span></span>' +
+        '<p>' + snippet + '</p>' +
+        '<span class="sign-meta">' + tr("luckyNumber") + ' <b>' + s[8] + '</b> &nbsp;·&nbsp; ' + tr("luckyColour") + ' <b>' + colour + '</b></span></a>';
     }).join("");
-    var hd = $("#horoDateEyebrow");
-    if (hd) hd.textContent = "Today · " + todayStr;
   }
+  renderHomeSigns();
+
+  window.addEventListener("astro:langchange", function () {
+    renderTodayLine();
+    renderHomeSigns();
+    renderLoginTexts();
+  });
 
   /* ---------- Astrologer filter ---------- */
   var filters = $("#astroFilters");
