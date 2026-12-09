@@ -110,11 +110,6 @@ nav.main>a.active{color:var(--maroon);font-weight:600}
 .guide-card figcaption{padding-top:10px}
 .guide-card .g-name{font-family:var(--serif);font-size:17px;color:var(--brown);font-weight:600}
 .guide-card .g-role{font-size:12.5px;color:var(--muted);margin-top:2px}
-.section-photo{margin:22px 0 0}
-.section-photo img{width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;display:block;border-radius:2px;border:1px solid var(--border-strong)}
-.section-photo figcaption{font-size:12.5px;color:var(--muted);border-top:1px solid var(--border);padding-top:9px;margin-top:9px}
-.match-photo{margin:0 0 18px}
-.match-photo img{width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;object-position:center 30%;display:block;border-radius:2px;border:1px solid var(--border-strong)}
 .feature-art img{width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block}
 @media(max-width:768px){.guide-intro{grid-template-columns:1fr}}
 
